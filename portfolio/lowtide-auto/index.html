@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lowtide Auto Repair | Outer Sunset, San Francisco</title>
+<meta name="description" content="Independent auto repair in the Outer Sunset. You get the price before any work starts. Brakes, diagnostics, batteries, oil changes. Call (415) 555-0142.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fog: #E9EEF0;
+    --paper: #FFFFFF;
+    --enamel: #0F3557;
+    --asphalt: #1F2A30;
+    --ticket: #FBE48A;
+    --ticket-rule: #C9A93A;
+    --rag: #C8372D;
+    --muted: #51626B;
+    --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --body: "Barlow", system-ui, sans-serif;
+    --edge: clamp(1.25rem, 5vw, 4rem);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--fog);
+    color: var(--asphalt);
+    font: 400 1.125rem/1.55 var(--body);
+    padding-bottom: 4.5rem; /* room for the phone call bar */
+  }
+  h1, h2, h3 { font-family: var(--display); color: var(--enamel); margin: 0; }
+  h1 { font-weight: 700; font-size: clamp(3rem, 8.2vw, 6.25rem); line-height: 0.92; letter-spacing: -0.01em; }
+  h2 { font-weight: 700; font-size: clamp(2.1rem, 4.6vw, 3.25rem); line-height: 1; }
+  h3 { font-weight: 600; font-size: 1.5rem; line-height: 1.1; }
+  p { margin: 0; max-width: 34em; }
+  a { color: var(--enamel); text-underline-offset: 0.15em; }
+  :focus-visible { outline: 3px solid var(--rag); outline-offset: 3px; border-radius: 2px; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--paper); padding: 0.5rem 1rem; z-index: 10; }
+  .skip:focus { left: 0.5rem; top: 0.5rem; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* masthead */
+  .mast {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+    padding: 1.1rem var(--edge);
+    border-bottom: 2px solid var(--enamel);
+  }
+  .wordmark {
+    font: 700 1.9rem/1 var(--display); color: var(--enamel); text-decoration: none;
+    letter-spacing: 0.01em; white-space: nowrap;
+  }
+  .wordmark span { font-weight: 500; }
+  .mast-right { display: flex; align-items: baseline; gap: 1.5rem; }
+  .status { font-size: 1rem; color: var(--muted); }
+  .status[data-open="true"] { color: #1D6B3A; font-weight: 500; }
+  .mast-call { display: none; font: 600 1.35rem/1 var(--display); color: var(--enamel); text-decoration: none; }
+
+  /* buttons */
+  .btn {
+    display: inline-block; text-decoration: none; text-align: center;
+    font: 600 1.35rem/1 var(--display); letter-spacing: 0.01em;
+    padding: 0.85rem 1.4rem; border: 2px solid var(--enamel); border-radius: 3px;
+    color: var(--enamel); background: transparent;
+  }
+  .btn-call { background: var(--rag); border-color: var(--rag); color: #fff; }
+  .btn:hover { background: var(--enamel); border-color: var(--enamel); color: #fff; }
+
+  /* hero */
+  .hero {
+    display: grid; gap: 2.5rem;
+    padding: clamp(2rem, 6vw, 4.5rem) var(--edge) clamp(2.5rem, 6vw, 5rem);
+  }
+  .hero-copy p { margin-top: 1.4rem; font-size: 1.25rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+
+  /* the repair order */
+  .ticket {
+    background: var(--ticket);
+    color: var(--asphalt);
+    padding: 2.4rem 1.4rem 1.4rem;
+    position: relative;
+    box-shadow: 0 1px 0 var(--ticket-rule), 0 14px 30px -18px rgba(15, 53, 87, 0.55);
+    /* punched holes along the top, as on a carbon-copy pad */
+    background-image: radial-gradient(circle at 50% 50%, var(--fog) 0 6px, transparent 6.5px);
+    background-size: 3.2rem 1.9rem;
+    background-repeat: repeat-x;
+    background-position: 0.4rem 0.15rem;
+  }
+  .ticket-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 2px solid var(--enamel); padding-bottom: 0.5rem;
+  }
+  .ticket-head h2 { font-size: 1.9rem; }
+  .ticket-no { font: 600 1.25rem/1 var(--display); color: var(--rag); font-variant-numeric: tabular-nums; }
+  .ticket fieldset { border: 0; margin: 0; padding: 0; }
+  .ticket legend { padding: 1rem 0 0.4rem; font-weight: 600; font-size: 1.05rem; }
+  .choice { display: block; position: relative; border-bottom: 1px solid var(--ticket-rule); }
+  .choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .choice span { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0; }
+  .choice span::before {
+    content: ""; flex: none; width: 1.15rem; height: 1.15rem;
+    border: 2px solid var(--enamel); background: rgba(255,255,255,0.45);
+  }
+  .choice input:checked + span { font-weight: 600; }
+  .choice input:checked + span::before {
+    background:
+      linear-gradient(45deg, transparent 43%, var(--enamel) 43% 57%, transparent 57%),
+      linear-gradient(-45deg, transparent 43%, var(--enamel) 43% 57%, transparent 57%),
+      rgba(255,255,255,0.45);
+  }
+  .choice input:focus-visible + span { outline: 3px solid var(--rag); outline-offset: 2px; }
+  .estimate { margin: 1.1rem 0 0; display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; }
+  .estimate dt { font-size: 0.95rem; color: #5B4E12; padding: 0.45rem 0; border-bottom: 1px solid var(--ticket-rule); }
+  .estimate dd { margin: 0; padding: 0.45rem 0; border-bottom: 1px solid var(--ticket-rule); font-weight: 500; }
+  .estimate .price { font: 700 2rem/1 var(--display); color: var(--enamel); }
+  .ticket-note { margin-top: 0.9rem; font-size: 1rem; }
+  .ticket .btn { margin-top: 1.1rem; width: 100%; }
+
+  /* bands */
+  .band { padding: clamp(2.5rem, 6vw, 4.5rem) var(--edge); }
+  .band-paper { background: var(--paper); }
+  .band-enamel { background: var(--enamel); color: #E3EBF1; }
+  .band-enamel h2, .band-enamel h3 { color: #fff; }
+  .band-enamel a { color: #fff; }
+  .band > h2 + p { margin-top: 0.9rem; }
+
+  /* price list */
+  .prices { width: 100%; border-collapse: collapse; margin-top: 1.75rem; }
+  .prices th, .prices td { text-align: left; vertical-align: baseline; padding: 0.8rem 1rem 0.8rem 0; border-bottom: 1px solid #C5D0D6; }
+  .prices thead th { font-weight: 500; font-size: 0.95rem; color: var(--muted); border-bottom: 2px solid var(--enamel); }
+  .prices tbody th { font: 600 1.45rem/1.1 var(--display); color: var(--enamel); white-space: nowrap; }
+  .prices .cost { font: 700 1.45rem/1.1 var(--display); color: var(--enamel); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .prices .time { white-space: nowrap; color: var(--muted); }
+  .fine { margin-top: 1.1rem; font-size: 1rem; color: var(--muted); }
+
+  /* visit steps: a real sequence, so it is numbered */
+  .steps { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.75rem; counter-reset: step; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 3.2rem 1fr; column-gap: 1rem; }
+  .steps li::before { content: counter(step); font: 700 3.4rem/0.85 var(--display); color: var(--ticket); }
+  .steps p { margin-top: 0.35rem; }
+
+  /* shop + hours */
+  .two { display: grid; gap: 2.5rem; }
+  .shop p + p { margin-top: 1rem; }
+  .facts { list-style: none; margin: 1.5rem 0 0; padding: 0; border-top: 2px solid var(--enamel); }
+  .facts li { padding: 0.7rem 0; border-bottom: 1px solid #C5D0D6; }
+  .hours { width: 100%; border-collapse: collapse; margin-top: 1.25rem; font-variant-numeric: tabular-nums; }
+  .hours th, .hours td { text-align: left; padding: 0.55rem 0; border-bottom: 1px solid #C5D0D6; font-weight: 400; }
+  .hours td { text-align: right; }
+  .hours tr[data-today] th, .hours tr[data-today] td { font-weight: 600; color: var(--enamel); }
+  address { font-style: normal; margin-top: 1.5rem; }
+  .where-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+
+  footer { padding: 1.75rem var(--edge) 2.5rem; font-size: 0.95rem; color: var(--muted); }
+  footer p { max-width: 46em; }
+  footer p + p { margin-top: 0.4rem; }
+
+  /* call bar on phones */
+  .callbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+    display: grid; grid-template-columns: 1.6fr 1fr;
+    background: var(--paper); border-top: 2px solid var(--enamel);
+  }
+  .callbar a { padding: 1rem 0.5rem; text-align: center; text-decoration: none; font: 600 1.35rem/1 var(--display); }
+  .callbar .c { background: var(--rag); color: #fff; }
+  .callbar .d { color: var(--enamel); }
+
+  @media (max-width: 40em) {
+    .wordmark { font-size: 1.55rem; }
+    .status { font-size: 0.9rem; line-height: 1.25; text-align: right; }
+    .prices thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .prices tr { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid #C5D0D6; }
+    .prices tbody th, .prices td { border: 0; padding: 0; white-space: normal; }
+    .prices .what { grid-column: 1 / -1; grid-row: 2; margin-top: 0.3rem; }
+    .prices .time { grid-column: 1 / -1; grid-row: 3; font-size: 1rem; }
+  }
+  @media (min-width: 40.01em) {
+    body { padding-bottom: 0; }
+    .callbar { display: none; }
+    .mast-call { display: inline; }
+    .ticket { padding: 2.6rem 2rem 1.75rem; }
+    .steps { grid-template-columns: repeat(2, 1fr); gap: 2.25rem 3rem; }
+  }
+  @media (min-width: 62em) {
+    .hero { grid-template-columns: minmax(0, 1.15fr) minmax(22rem, 0.85fr); align-items: start; gap: 4rem; }
+    .ticket { transform: rotate(-1.1deg); margin-top: 0.5rem; }
+    .two { grid-template-columns: 1.1fr 0.9fr; gap: 5rem; }
+    .steps { grid-template-columns: repeat(4, 1fr); }
+    .steps li { grid-template-columns: 1fr; }
+    .steps li::before { margin-bottom: 0.75rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .estimate dd, .ticket-note { transition: opacity 0.18s ease; }
+    .estimate.swap dd, .estimate.swap + .ticket-note { opacity: 0.25; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <a class="wordmark" href="#">Lowtide <span>Auto Repair</span></a>
+  <div class="mast-right">
+    <span class="status" id="status">Mon to Fri 7:30 to 5:30, Sat 8 to 1</span>
+    <a class="mast-call" href="tel:+14155550142">(415) 555-0142</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>You get the price before we touch the car.</h1>
+      <p>Lowtide is a two-bay repair shop on Judah Street in the Outer Sunset. We look at the car, call you with a number, and start only when you say yes.</p>
+      <div class="hero-actions">
+        <a class="btn btn-call" href="tel:+14155550142">Call the shop</a>
+        <a class="btn" href="#prices">See the price list</a>
+      </div>
+    </div>
+
+    <form class="ticket" aria-labelledby="ticket-title" onsubmit="return false">
+      <div class="ticket-head">
+        <h2 id="ticket-title">Repair order</h2>
+        <span class="ticket-no" aria-hidden="true">No. 04127</span>
+      </div>
+      <fieldset>
+        <legend>What is the car doing?</legend>
+        <label class="choice"><input type="radio" name="symptom" value="brakes" checked><span>Brakes squeal or grind</span></label>
+        <label class="choice"><input type="radio" name="symptom" value="light"><span>Check-engine light is on</span></label>
+        <label class="choice"><input type="radio" name="symptom" value="nostart"><span>It won’t start</span></label>
+        <label class="choice"><input type="radio" name="symptom" value="oil"><span>It’s due for an oil change</span></label>
+        <label class="choice"><input type="radio" name="symptom" value="other"><span>Something else</span></label>
+      </fieldset>
+      <div aria-live="polite">
+        <dl class="estimate" id="estimate">
+          <dt>Most often</dt><dd id="e-likely">Worn pads, sometimes rotors too</dd>
+          <dt>Usual cost</dt><dd class="price" id="e-cost">$280 to $420</dd>
+          <dt>Time in the shop</dt><dd id="e-time">About 2 hours</dd>
+        </dl>
+        <p class="ticket-note" id="e-note">Price is per axle, parts and labor. Drop off by 10 am and it’s ready the same day.</p>
+      </div>
+      <a class="btn btn-call" href="tel:+14155550142">Call about this</a>
+    </form>
+  </section>
+
+  <section class="band band-paper" id="prices">
+    <h2>Price list</h2>
+    <p>These are the jobs we do most. Prices include parts, labor and tax for most sedans and small SUVs. If your car needs something different, we tell you before we start.</p>
+    <table class="prices">
+      <thead>
+        <tr><th scope="col">Job</th><th scope="col">What you get</th><th scope="col">Price</th><th scope="col">Time</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Oil change</th><td class="what">Full synthetic oil, new filter, tire pressure and fluid check</td><td class="cost">$89 to $129</td><td class="time">40 minutes</td></tr>
+        <tr><th scope="row">Brake pads</th><td class="what">New pads on one axle, rotors measured, brake fluid checked</td><td class="cost">$280 to $420</td><td class="time">2 hours</td></tr>
+        <tr><th scope="row">Diagnosis</th><td class="what">Codes read and the suspect part tested. The fee comes off the repair.</td><td class="cost">$165</td><td class="time">1 hour</td></tr>
+        <tr><th scope="row">Battery</th><td class="what">Charging system tested, new battery fitted, old one recycled</td><td class="cost">$220 to $340</td><td class="time">45 minutes</td></tr>
+        <tr><th scope="row">Air conditioning</th><td class="what">Leak check and recharge</td><td class="cost">$190</td><td class="time">1.5 hours</td></tr>
+        <tr><th scope="row">Used-car check</th><td class="what">90-point inspection and a written report before you buy</td><td class="cost">$150</td><td class="time">1 hour</td></tr>
+      </tbody>
+    </table>
+    <p class="fine">Every repair carries a 12-month, 12,000-mile warranty on parts and labor.</p>
+  </section>
+
+  <section class="band band-enamel">
+    <h2>How a visit goes</h2>
+    <ol class="steps">
+      <li><div><h3>Drop the car off</h3><p>Call ahead or just come by. The N Judah stops two blocks away if you need to get downtown.</p></div></li>
+      <li><div><h3>We call with a price</h3><p>You hear what’s wrong, what it costs and when it will be ready.</p></div></li>
+      <li><div><h3>You say yes or no</h3><p>Nothing gets replaced without your go-ahead. A no costs you only the inspection.</p></div></li>
+      <li><div><h3>Pick it up</h3><p>We show you the old parts and walk you through the bill.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="band two">
+    <div class="shop">
+      <h2>The shop</h2>
+      <p style="margin-top:0.9rem">Dana Okafor and Luis Mendieta opened Lowtide in 1998. They still do the work themselves, along with one apprentice. Both are ASE-certified master technicians.</p>
+      <ul class="facts">
+        <li>Japanese, European and domestic cars, 1990 and newer</li>
+        <li>Hybrids, including battery health checks</li>
+        <li>Electric cars for brakes, tires and suspension only</li>
+        <li>Fleet accounts for local businesses</li>
+      </ul>
+    </div>
+    <div class="where" id="hours">
+      <h2>Hours and location</h2>
+      <table class="hours">
+        <tbody>
+          <tr data-day="1"><th scope="row">Monday</th><td>7:30 am to 5:30 pm</td></tr>
+          <tr data-day="2"><th scope="row">Tuesday</th><td>7:30 am to 5:30 pm</td></tr>
+          <tr data-day="3"><th scope="row">Wednesday</th><td>7:30 am to 5:30 pm</td></tr>
+          <tr data-day="4"><th scope="row">Thursday</th><td>7:30 am to 5:30 pm</td></tr>
+          <tr data-day="5"><th scope="row">Friday</th><td>7:30 am to 5:30 pm</td></tr>
+          <tr data-day="6"><th scope="row">Saturday</th><td>8:00 am to 1:00 pm</td></tr>
+          <tr data-day="0"><th scope="row">Sunday</th><td>Closed</td></tr>
+        </tbody>
+      </table>
+      <address>
+        Judah Street at 45th Avenue<br>
+        San Francisco, CA 94122<br>
+        <a href="tel:+14155550142">(415) 555-0142</a>
+      </address>
+      <div class="where-actions">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Judah+St+%26+45th+Ave+San+Francisco+CA">Get directions</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Lowtide Auto Repair, Judah Street at 45th Avenue, San Francisco.</p>
+  <p>Sample site. Lowtide Auto Repair is a fictional business, created to show what a small-shop website can look like.</p>
+</footer>
+
+<nav class="callbar" aria-label="Contact">
+  <a class="c" href="tel:+14155550142">Call the shop</a>
+  <a class="d" href="https://www.google.com/maps/search/?api=1&query=Judah+St+%26+45th+Ave+San+Francisco+CA">Directions</a>
+</nav>
+
+<script>
+(function () {
+  // Repair order: swap the estimate when the symptom changes.
+  var answers = {
+    brakes:  { likely: "Worn pads, sometimes rotors too", cost: "$280 to $420", time: "About 2 hours",
+               note: "Price is per axle, parts and labor. Drop off by 10 am and it’s ready the same day." },
+    light:   { likely: "A sensor, a loose gas cap or a misfire", cost: "$165 to find out", time: "About 1 hour",
+               note: "We test the part before replacing anything. The $165 comes off the repair if you go ahead." },
+    nostart: { likely: "A dead battery, sometimes the starter", cost: "$220 to $340", time: "About 45 minutes",
+               note: "That is for a new battery, fitted. Can’t drive it in? Call and we’ll arrange a tow." },
+    oil:     { likely: "Full synthetic oil and a new filter", cost: "$89 to $129", time: "About 40 minutes",
+               note: "No appointment needed before 3 pm. You can wait, or leave it and walk to the beach." },
+    other:   { likely: "Tell us the noise, smell or warning light", cost: "$95 to look", time: "About 1 hour",
+               note: "Describe it on the phone first, since some things we can price right away. The $95 comes off the repair." }
+  };
+  var box = document.getElementById("estimate");
+  var el = { likely: "e-likely", cost: "e-cost", time: "e-time", note: "e-note" };
+  document.querySelectorAll('input[name="symptom"]').forEach(function (input) {
+    input.addEventListener("change", function () {
+      var a = answers[input.value];
+      if (!a) return;
+      box.classList.add("swap");
+      setTimeout(function () {
+        Object.keys(el).forEach(function (k) { document.getElementById(el[k]).textContent = a[k]; });
+        box.classList.remove("swap");
+      }, 120);
+    });
+  });
+
+  // Open or closed, in the shop's own time zone.
+  var hours = { 1: [450, 1050], 2: [450, 1050], 3: [450, 1050], 4: [450, 1050], 5: [450, 1050], 6: [480, 780] };
+  var names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  function clock(mins) {
+    var h = Math.floor(mins / 60), m = mins % 60;
+    return ((h + 11) % 12 + 1) + (m ? ":" + String(m).padStart(2, "0") : "") + (h < 12 ? " am" : " pm");
+  }
+  try {
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Los_Angeles", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23"
+    }).formatToParts(new Date());
+    var get = function (t) { return parts.find(function (p) { return p.type === t; }).value; };
+    var day = names.indexOf(get("weekday"));
+    var now = parseInt(get("hour"), 10) * 60 + parseInt(get("minute"), 10);
+    var status = document.getElementById("status");
+    var today = hours[day];
+    if (today && now >= today[0] && now < today[1]) {
+      status.textContent = "Open now, until " + clock(today[1]);
+      status.dataset.open = "true";
+    } else {
+      var next = day, label = "today";
+      if (!(today && now < today[0])) {
+        for (var i = 1; i <= 7; i++) { next = (day + i) % 7; if (hours[next]) { label = i === 1 ? "tomorrow" : names[next]; break; } }
+      }
+      status.textContent = "Closed now, opens " + label + " at " + clock(hours[next][0]);
+      status.dataset.open = "false";
+    }
+    var row = document.querySelector('.hours tr[data-day="' + day + '"]');
+    if (row) row.setAttribute("data-today", "");
+  } catch (e) { /* keep the static hours text */ }
+})();
+</script>
+</body>
+</html>

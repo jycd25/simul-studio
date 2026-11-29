@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drylay Tile Setting | Tile setters in San Francisco</title>
+<meta name="description" content="Two-person tile crew in San Francisco. Bathroom floors, showers and backsplashes, with a scale layout drawing and a fixed price before work starts. Call (415) 555-0163.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@400..900&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  /* Colours come from the job site: cement backer board, glazed tile, wet thinset,
+     blue chalk line, and the orange of a waterproofing membrane. */
+  :root {
+    --board: #CDD2CA;
+    --dimple: #B4BAB1;
+    --glaze: #F5F7F2;
+    --slate: #1F272A;
+    --muted: #3D474C;
+    --chalk: #1746B8;
+    --chalk-ink: #113BA0;
+    --chalk-light: #A9C0F7;
+    --membrane: #F47A20;
+    --grout: #99A19A;
+    --cut: #B5C6EC;
+    --rule: #C6CCC4;
+    --park: #9CB9A5;
+    --display: "Besley", Georgia, "Times New Roman", serif;
+    --body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --edge: clamp(1rem, 4.5vw, 3.5rem);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
+  body {
+    margin: 0;
+    color: var(--slate);
+    font: 400 1.0625rem/1.55 var(--body);
+    /* backer board, with its grid of fastener dimples */
+    background-color: var(--board);
+    background-image: radial-gradient(circle, var(--dimple) 1.1px, transparent 1.7px);
+    background-size: 28px 28px;
+    background-position: 14px 14px;
+  }
+  h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+  h1 { font-weight: 700; font-size: clamp(2.3rem, 6.1vw, 4.6rem); line-height: 1.03; letter-spacing: -0.015em; }
+  h2 { font-weight: 650; font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.1; letter-spacing: -0.01em; }
+  h3 { font-weight: 650; font-size: 1.2rem; line-height: 1.25; }
+  p { margin: 0; max-width: 36em; text-wrap: pretty; }
+  a { color: var(--chalk-ink); text-underline-offset: 0.16em; text-decoration-thickness: 0.08em; }
+  a[href^="tel:"] { white-space: nowrap; }
+  ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+  :focus-visible { outline: 3px solid var(--chalk); outline-offset: 3px; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--glaze); padding: 0.6rem 1rem; z-index: 10; }
+  .skip:focus { left: 0.5rem; top: 0.5rem; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nb { white-space: nowrap; }
+  [hidden] { display: none !important; }
+
+  .wrap { max-width: 78rem; margin-inline: auto; padding-inline: var(--edge); }
+  .band { padding-block: clamp(2.75rem, 7vw, 5rem); }
+  .on-glaze { background: var(--glaze); }
+  .on-slate { background: var(--slate); color: #E8ECE5; }
+  .on-slate a { color: #fff; }
+  .on-slate :focus-visible { outline-color: var(--chalk-light); }
+  .lede { margin-top: 0.9rem; }
+  .small { font-size: 1rem; color: var(--muted); }
+
+  /* masthead */
+  .mast { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem 1.25rem; padding-block: 1rem; }
+  .wordmark { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; color: var(--slate); text-decoration: none; white-space: nowrap; }
+  .wordmark svg { flex: none; width: 1.9rem; height: 1.35rem; }
+  .wordmark b { font: 800 1.45rem/1 var(--display); letter-spacing: -0.01em; }
+  .wordmark span { font-weight: 500; font-size: 1rem; }
+  .mast nav { display: flex; align-items: center; gap: 1.4rem; }
+  .mast nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--slate); font-weight: 500; }
+  .mast nav .tel { font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .mast nav .sec { display: none; }
+
+  /* buttons */
+  .btn {
+    display: inline-block; cursor: pointer; text-decoration: none; text-align: center;
+    font: 650 1.0625rem/1.2 var(--body); color: var(--slate);
+    padding: 0.85rem 1.3rem; background: transparent;
+    border: 2px solid var(--slate); border-radius: 2px;
+  }
+  .btn-go { background: var(--membrane); }
+  .btn:hover { background: var(--slate); color: var(--glaze); }
+
+  /* hero */
+  .hero { padding-block: clamp(1.75rem, 5vw, 3.5rem) clamp(2rem, 5vw, 3.25rem); display: grid; gap: 2.25rem; }
+  .hero-copy p { margin-top: 1.25rem; font-size: 1.1875rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.6rem; }
+  .hero-soon { align-self: end; }
+  .soon { border-top: 2px solid var(--slate); }
+  .soon div { display: grid; grid-template-columns: 7.5rem 1fr; column-gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid rgba(31, 39, 42, 0.3); }
+  .soon dt { font-weight: 650; }
+
+  /* the dry lay: layout drawing, controls, tally */
+  .tool { padding-bottom: clamp(3rem, 7vw, 5rem); }
+  .tool-head { border-top: 2px solid var(--slate); padding-top: 1.5rem; }
+  .dl { display: grid; gap: 1.75rem 2.5rem; margin-top: 1.75rem; align-items: start; }
+  .dl-figure svg { display: block; width: 100%; height: auto; max-width: 24rem; }
+  .dl-figure svg.dl-live { max-width: 42rem; }
+  .dl-figure figcaption { margin-top: 0.75rem; font-size: 1rem; max-width: 34em; }
+  .dl-shown { font-weight: 650; }
+  .key { display: inline-block; margin-right: 0.3em; }
+  .key-cut { width: 0.85em; height: 0.85em; vertical-align: -0.06em; border: 1px solid var(--slate); background: var(--cut); }
+  .key-line { width: 1.4em; border-top: 2px solid var(--chalk); vertical-align: 0.25em; }
+  .dl-grout { fill: var(--grout); }
+  .dl-full { fill: var(--glaze); }
+  .dl-cut { fill: var(--cut); }
+  .dl-wall { fill: none; stroke: var(--slate); stroke-width: 2.5; }
+  .dl-chalk { fill: none; stroke: var(--chalk); stroke-width: 1.8; stroke-linecap: round; }
+  .dl-dim { fill: none; stroke: var(--slate); stroke-width: 1; }
+  .dl-dimtext { fill: var(--slate); font-family: var(--body); font-weight: 600; }
+
+  .dl-controls { display: grid; gap: 1.15rem; }
+  .dl-controls fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .dl-controls legend, .dl-controls label, .field label { font-weight: 650; padding: 0; }
+  .dl-controls .seg label { position: relative; display: block; font-weight: 600; }
+  .dl-controls .check { display: flex; align-items: center; gap: 0.65rem; min-height: 2.75rem; font-weight: 500; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 0.45rem; background: var(--grout); border: 3px solid var(--grout); }
+  .seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .seg span { display: grid; place-items: center; height: 100%; min-height: 2.9rem; padding: 0.4rem 0.3rem; text-align: center; line-height: 1.15; font-size: 1rem; background: var(--glaze); }
+  .seg input:checked + span { background: var(--slate); color: var(--glaze); }
+  @media (forced-colors: active) { .seg input:checked + span { outline: 3px solid Highlight; outline-offset: -5px; } }
+  .seg input:focus-visible + span { outline: 3px solid var(--chalk); outline-offset: 3px; position: relative; z-index: 1; }
+  .slide-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .slide-head span { font-weight: 500; font-variant-numeric: tabular-nums; }
+  .rng { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 2.75rem; margin: 0; background: transparent; cursor: pointer; }
+  .rng::-webkit-slider-runnable-track { height: 4px; background: var(--slate); }
+  .rng::-moz-range-track { height: 4px; background: var(--slate); }
+  .rng::-webkit-slider-thumb { -webkit-appearance: none; width: 1.7rem; height: 1.7rem; margin-top: calc(2px - 0.85rem); background: var(--glaze); border: 2px solid var(--slate); border-radius: 2px; }
+  .rng::-moz-range-thumb { box-sizing: border-box; width: 1.7rem; height: 1.7rem; background: var(--glaze); border: 2px solid var(--slate); border-radius: 2px; }
+  .rng:focus-visible { outline: 3px solid var(--chalk); outline-offset: 0; }
+  select, input[type="text"], textarea {
+    display: block; width: 100%; margin-top: 0.4rem;
+    font: inherit; color: var(--slate); background: var(--glaze);
+    border: 2px solid var(--slate); border-radius: 2px; padding: 0.65rem 0.75rem;
+  }
+  select { padding-right: 2rem; }
+  select:disabled { color: var(--muted); border-color: var(--muted); opacity: 1; }
+  textarea { min-height: 8.5rem; resize: vertical; line-height: 1.45; }
+  .check input { flex: none; width: 1.3rem; height: 1.3rem; margin: 0; accent-color: var(--slate); }
+
+  .tally h3 { padding-bottom: 0.6rem; border-bottom: 2px solid var(--slate); }
+  .tally dl div { padding: 0.65rem 0; border-bottom: 1px solid rgba(31, 39, 42, 0.3); }
+  .tally dt { font-size: 1rem; color: var(--muted); }
+  .tally dd { font-weight: 600; }
+  .tally dd small { display: block; font-size: 1rem; font-weight: 400; }
+  .tally .cost { font: 700 1.7rem/1.2 var(--display); letter-spacing: -0.01em; font-variant-numeric: lining-nums; }
+  .tally .note { margin-top: 0.9rem; font-size: 1rem; }
+  .tally .btn { margin-top: 1.1rem; width: 100%; }
+
+  /* jobs taken and turned down */
+  .pair { display: grid; gap: 2.5rem; margin-top: 2rem; }
+  .marks { list-style: none; margin-top: 0.9rem; border-top: 2px solid var(--slate); }
+  .marks li { position: relative; padding: 0.6rem 0 0.6rem 1.7rem; border-bottom: 1px solid var(--rule); }
+  .marks li::before { content: ""; position: absolute; left: 0.1rem; top: 1.05rem; width: 0.7rem; height: 0.7rem; background: var(--slate); }
+  .marks-no li::before { background: transparent; box-shadow: inset 0 0 0 2px var(--muted); }
+
+  /* price list. The table carries explicit ARIA roles because its rows become grids on phones. */
+  .band-flush { padding-top: 0; }
+  .prices { width: 100%; border-collapse: collapse; margin-top: 1.75rem; }
+  .prices th, .prices td { text-align: left; vertical-align: baseline; padding: 0.85rem 1.25rem 0.85rem 0; border-bottom: 1px solid var(--rule); }
+  .prices thead th { font-weight: 500; font-size: 1rem; color: var(--muted); border-bottom: 2px solid var(--slate); }
+  .prices tbody th { font: 650 1.15rem/1.25 var(--display); min-width: 11rem; }
+  .prices tbody th small { display: block; font: 400 1rem/1.4 var(--body); color: var(--muted); }
+  .prices .cost { font: 700 1.15rem/1.25 var(--display); white-space: nowrap; }
+  .prices .days { white-space: nowrap; padding-right: 0; }
+  .after-table { margin-top: 1.25rem; display: grid; gap: 0.6rem; }
+
+  /* process: a real sequence, so it is numbered */
+  .steps { list-style: none; counter-reset: step; margin-top: 2rem; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 3rem 1fr; column-gap: 1rem; padding: 1.1rem 0; border-top: 1px solid rgba(232, 236, 229, 0.28); break-inside: avoid; }
+  .steps li::before { content: counter(step); font: 700 2.4rem/1 var(--display); color: var(--chalk-light); }
+  .steps h3 { color: #fff; }
+  .steps p { margin-top: 0.4rem; }
+  .steps .when { font-weight: 500; font-size: 1rem; line-height: 1.4; color: #B9C1BB; margin-top: 0.15rem; }
+
+  /* service area */
+  .area { display: grid; gap: 2.25rem; margin-top: 2rem; align-items: start; }
+  .map svg { display: block; width: 100%; max-width: 27rem; height: auto; }
+  .m-home { fill: var(--chalk); }
+  .m-arr { fill: var(--cut); }
+  .m-park { fill: var(--park); }
+  .m-label { font: 600 12px var(--body); text-anchor: middle; fill: var(--slate); paint-order: stroke; stroke: var(--cut); stroke-width: 3px; stroke-linejoin: round; }
+  .m-label.on-home { fill: #fff; stroke: var(--chalk); }
+  .m-label.on-park { stroke: var(--park); }
+  .m-shop { fill: var(--glaze); stroke: var(--slate); stroke-width: 2.5; }
+  .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin-top: 0.9rem; font-size: 1rem; }
+  .legend i { display: inline-block; width: 0.85rem; height: 0.85rem; margin-right: 0.4rem; vertical-align: -0.08em; }
+  .legend .ring { border-radius: 50%; background: var(--glaze); border: 2.5px solid var(--slate); }
+  .hoods h3 + p { margin-top: 0.4rem; }
+  .hoods h3:not(:first-child) { margin-top: 1.6rem; }
+
+  /* licence and people */
+  .papers { margin-top: 1.25rem; border-top: 2px solid var(--slate); }
+  .papers div { display: grid; gap: 0.15rem 1.5rem; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
+  .papers dt { font-weight: 650; }
+  .who p + p { margin-top: 1rem; }
+
+  /* quote request */
+  .quote { display: grid; gap: 2rem; }
+  .quote-intro p + p { margin-top: 0.9rem; }
+  .quote-form { display: grid; gap: 1.1rem; }
+  .field .hint { font-size: 1rem; color: var(--muted); }
+  .done { background: var(--glaze); border-left: 8px solid var(--membrane); padding: 1.1rem 1.25rem; }
+  .done h3 + p { margin-top: 0.35rem; }
+
+  footer { padding-block: 2rem 2.75rem; font-size: 1rem; }
+  footer p { max-width: 48em; }
+  footer p + p { margin-top: 0.5rem; color: #B9C1BB; }
+
+  @media (max-width: 29.99em) {
+    .wordmark { gap: 0.4rem; }
+    .wordmark svg { width: 1.5rem; height: 1.07rem; }
+    .wordmark b { font-size: 1.25rem; }
+    .mast { column-gap: 0.75rem; }
+    .mast nav .tel { font-size: 1rem; }
+    .steps li { grid-template-columns: 2.3rem 1fr; column-gap: 0.75rem; }
+    .steps li::before { font-size: 2rem; }
+  }
+  @media (max-width: 43.99em) {
+    .prices thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .prices tr { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid var(--rule); }
+    .prices tbody th, .prices td { border: 0; padding: 0; min-width: 0; }
+    .prices .cost { grid-column: 1; grid-row: 2; margin-top: 0.2rem; }
+    .prices .days { grid-column: 2; grid-row: 2; margin-top: 0.2rem; align-self: baseline; color: var(--muted); }
+    .prices .what { grid-column: 1 / -1; grid-row: 3; margin-top: 0.3rem; }
+    .prices tbody th { grid-column: 1 / -1; }
+  }
+  @media (min-width: 44em) {
+    .mast nav .sec { display: inline-flex; }
+    .dl { grid-template-columns: 1fr 1fr; }
+    .tally { grid-column: 1 / -1; }
+    .pair { grid-template-columns: 1fr 1fr; gap: 0; }
+    .pair > :first-child { padding-right: clamp(1.5rem, 4vw, 3.5rem); }
+    .pair > :last-child { padding-left: clamp(1.5rem, 4vw, 3.5rem); border-left: 3px solid var(--rule); }
+    .papers div { grid-template-columns: 13rem 1fr; }
+    .area { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 3.5rem; }
+  }
+  @media (min-width: 60em) {
+    .hero { grid-template-columns: minmax(0, 1.55fr) minmax(18rem, 1fr); gap: 4rem; }
+    .steps { columns: 2; column-gap: 4rem; }
+    .quote { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 4.5rem; }
+    .quote-form { grid-template-columns: 1fr 1fr; }
+    .quote-form .wide { grid-column: 1 / -1; }
+    .two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 4.5rem; }
+  }
+  @media (max-width: 59.99em) {
+    .two > * + * { margin-top: 3rem; }
+  }
+  @media (min-width: 44em) and (max-width: 71.99em) {
+    .tally dl { columns: 2; column-gap: 2.5rem; }
+    .tally dl div { break-inside: avoid; }
+    .tally .btn { width: auto; }
+  }
+  @media (min-width: 72em) {
+    .dl { grid-template-columns: 17rem minmax(0, 1fr) 19rem; gap: 2.75rem; }
+    .dl-figure { grid-column: 2; grid-row: 1; }
+    .dl-controls { grid-column: 1; grid-row: 1; }
+    .tally { grid-column: 3; grid-row: 1; }
+  }
+  /* One piece of unprompted motion: the chalk lines snap across the drawing once. */
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+    .dl-snap .dl-chalk { stroke-dasharray: 1; stroke-dashoffset: 1; animation: snap 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s forwards; }
+    .dl-snap .dl-chalk + .dl-chalk { animation-delay: 0.6s; }
+    @keyframes snap { to { stroke-dashoffset: 0; } }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap mast">
+  <a class="wordmark" href="#" aria-label="Drylay Tile Setting, home">
+    <svg viewBox="0 0 38 27" aria-hidden="true"><g fill="#1F272A"><rect x="0" y="0" width="18" height="8"/><rect x="20" y="0" width="18" height="8"/><rect x="0" y="9.5" width="8" height="8"/><rect x="10" y="9.5" width="18" height="8"/><rect x="30" y="9.5" width="8" height="8"/><rect x="0" y="19" width="18" height="8"/><rect x="20" y="19" width="18" height="8"/></g></svg>
+    <b>Drylay</b> <span>Tile Setting</span>
+  </a>
+  <nav aria-label="On this page">
+    <a class="sec" href="#prices">Prices</a>
+    <a class="sec" href="#process">Process</a>
+    <a class="sec" href="#area">Where we work</a>
+    <a class="tel" href="tel:+14155550163">(415) 555-0163</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <h1>See where every tile lands before any mortar is mixed.</h1>
+      <p>Drylay is a two-person tile crew based in the Portola. We tile bathrooms, showers and kitchen walls in San Francisco homes. You get a scale drawing of the layout with your quote, so you know where the cuts fall and what it costs before we start.</p>
+      <div class="hero-actions">
+        <a class="btn btn-go" href="#quote">Request a quote</a>
+        <a class="btn" href="tel:+14155550163">Call (415) 555-0163</a>
+      </div>
+    </div>
+    <div class="hero-soon">
+      <h2 class="vh">How soon we can come</h2>
+      <dl class="soon">
+        <div><dt>Site visit</dt><dd>Within 6 working days of your request</dd></div>
+        <div><dt>Written quote</dt><dd>2 working days after the visit, at a fixed price</dd></div>
+        <div><dt>Start date</dt><dd>About 5 weeks after you sign</dd></div>
+        <div><dt>Small repairs</dt><dd>Fridays, usually within 2 weeks</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <section class="wrap tool" id="layout" aria-labelledby="layout-title">
+    <div class="tool-head">
+      <h2 id="layout-title">Try a dry lay on your own room</h2>
+      <p class="lede">A dry lay is setting the tile out with no mortar, to see how it meets the walls. This drawing does the same thing to scale, and prices the job at the same rates as the price table further down.</p>
+    </div>
+    <div class="dl" id="dl">
+      <figure class="dl-figure">
+        <svg id="dl-svg" viewBox="0 0 360 400" role="img" aria-label="Scale layout drawing: floor, 5 ft by 8 ft, in 12 by 24 in tile, brick pattern with rows offset by a third. Left and right: whole tiles. Top and bottom: cuts step row by row, none thinner than 8 in. Rows are offset by a third, because long tiles bow a little and a half offset shows it."><rect class="dl-grout" x="94.5" y="54" width="205" height="328"/><g><path class="dl-full" d="M95.2 54.7h39.6v80.6h-39.6zM95.2 136.7h39.6v80.6h-39.6zM95.2 218.7h39.6v80.6h-39.6zM95.2 300.7h39.6v80.6h-39.6zM136.2 82h39.6v80.6h-39.6zM136.2 164h39.6v80.6h-39.6zM136.2 246h39.6v80.6h-39.6zM177.2 109.4h39.6v80.6h-39.6zM177.2 191.4h39.6v80.6h-39.6zM177.2 273.4h39.6v80.6h-39.6zM218.2 54.7h39.6v80.6h-39.6zM218.2 136.7h39.6v80.6h-39.6zM218.2 218.7h39.6v80.6h-39.6zM218.2 300.7h39.6v80.6h-39.6zM259.2 82h39.6v80.6h-39.6zM259.2 164h39.6v80.6h-39.6zM259.2 246h39.6v80.6h-39.6z"/><path class="dl-cut" d="M136.2 54.7h39.6v25.9h-39.6zM136.2 328h39.6v53.3h-39.6zM177.2 54.7h39.6v53.3h-39.6zM177.2 355.4h39.6v25.9h-39.6zM259.2 54.7h39.6v25.9h-39.6zM259.2 328h39.6v53.3h-39.6z"/></g><rect class="dl-wall" x="94.5" y="54" width="205" height="328"/><path class="dl-chalk" pathLength="1" d="M197 41V395"/><path class="dl-chalk" pathLength="1" d="M81.5 218H312.5"/><path class="dl-dim" d="M94.5 28h205M94.5 47V22M299.5 47V22M90.5 32l8 -8M295.5 32l8 -8M68.5 54v328M87.5 54H62.5M87.5 382H62.5M64.5 58l8 -8M64.5 386l8 -8"/><text class="dl-dimtext" font-size="15" text-anchor="middle" x="197" y="19">Width 5 ft</text><text class="dl-dimtext" font-size="15" text-anchor="middle" transform="rotate(-90 59.5 218)" x="59.5" y="218">Length 8 ft</text></svg>
+        <figcaption>
+          <span class="dl-shown" id="dl-shown">Shown: 5 ft × 8 ft floor, 12 × 24 in tile, brick pattern with rows offset by a third. </span>
+          <span><i class="key key-cut" aria-hidden="true"></i>Shaded pieces are cuts. <i class="key key-line" aria-hidden="true"></i>Blue lines are the chalk lines we snap through the middle of the room and measure from.</span>
+        </figcaption>
+      </figure>
+
+      <form class="dl-controls" id="dl-controls" aria-label="Room, tile and pattern" autocomplete="off" hidden>
+        <fieldset>
+          <legend>What are we tiling?</legend>
+          <div class="seg">
+            <label><input type="radio" name="surface" value="floor" checked><span>Floor</span></label>
+            <label><input type="radio" name="surface" value="shower"><span>Shower walls</span></label>
+            <label><input type="radio" name="surface" value="splash"><span>Backsplash</span></label>
+          </div>
+        </fieldset>
+        <div>
+          <div class="slide-head"><label for="dl-w" id="dl-w-name">Width</label> <span id="dl-w-out" aria-hidden="true">5 ft</span></div>
+          <input class="rng" type="range" id="dl-w" min="3" max="16" step="0.5" value="5" aria-valuetext="5 ft">
+        </div>
+        <div>
+          <div class="slide-head"><label for="dl-l" id="dl-l-name">Length</label> <span id="dl-l-out" aria-hidden="true">8 ft</span></div>
+          <input class="rng" type="range" id="dl-l" min="3" max="20" step="0.5" value="8" aria-valuetext="8 ft">
+        </div>
+        <div>
+          <label for="dl-tile">Tile</label>
+          <select id="dl-tile">
+            <option value="hex2">2 in hexagon mosaic</option>
+            <option value="s36">3 × 6 in subway</option>
+            <option value="s412">4 × 12 in</option>
+            <option value="q8">8 × 8 in</option>
+            <option value="r1224" selected>12 × 24 in</option>
+            <option value="q24">24 × 24 in</option>
+          </select>
+        </div>
+        <div>
+          <label for="dl-pattern">Pattern</label>
+          <select id="dl-pattern">
+            <option value="straight">Stacked, joints lined up</option>
+            <option value="brick" selected>Brick, rows offset</option>
+            <option value="herring">Herringbone</option>
+          </select>
+        </div>
+        <label class="check"><input type="checkbox" id="dl-demo"> <span>Old tile has to come out first</span></label>
+      </form>
+
+      <div class="tally">
+        <h3>What this layout needs</h3>
+        <dl>
+          <div><dt>Area</dt><dd id="dl-area">40 sq ft</dd></div>
+          <div><dt>Tile to order</dt><dd><span id="dl-order">25 tiles, about 50 sq ft</span><small id="dl-order-note">17 whole, 6 cut from a tile each, 2 spare.</small></dd></div>
+          <div><dt>At the walls</dt><dd><small id="dl-walls">Left and right: whole tiles. Top and bottom: cuts step row by row, none thinner than 8 in. Rows are offset by a third, because long tiles bow a little and a half offset shows it.</small></dd></div>
+          <div><dt>Labor and setting materials</dt><dd class="cost" id="dl-labor" aria-live="polite">$1,500 to $2,000</dd></div>
+          <div><dt>Tile, bought separately</dt><dd><span id="dl-tilecost">$300 to $750</span><small>at $6 to $15 a square foot</small></dd></div>
+          <div><dt>Working days on site</dt><dd id="dl-days">About 3</dd></div>
+        </dl>
+        <p class="note">A rough figure from a few numbers. The fixed price comes after we have seen the room.</p>
+        <button class="btn" type="button" id="dl-use" hidden>Use these numbers in a quote request</button>
+        <noscript><p class="note">This is one example. With JavaScript turned on you can change the room, the tile and the pattern.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="band on-glaze" aria-labelledby="jobs-title">
+    <div class="wrap">
+      <h2 id="jobs-title">What we take on, and what we don’t</h2>
+      <div class="pair">
+        <div>
+          <h3>Jobs we take</h3>
+          <ul class="marks" role="list">
+            <li>Bathroom floors, including the small hexagon floors in older houses</li>
+            <li>Shower and tub surrounds, with new backer board and waterproofing behind the tile</li>
+            <li>Full shower rebuilds, with a curb or level with the floor</li>
+            <li>Kitchen backsplashes</li>
+            <li>Kitchen, entry and hallway floors up to about 400 square feet</li>
+            <li>Fireplace surrounds and hearths</li>
+            <li>Regrouting, and replacing cracked or loose tiles</li>
+            <li>Electric heating mats under a tile floor. Your electrician makes the connection.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Jobs we turn down</h3>
+          <ul class="marks marks-no" role="list">
+            <li>Whole-bathroom remodels as the general contractor. We work alongside your plumber and contractor, or suggest ones we know.</li>
+            <li>Tiling over old tile in a shower. It hides leaks, so the old tile comes out or we pass.</li>
+            <li>Stone slab countertops. That is a fabricator’s job.</li>
+            <li>Outdoor tile, pools and steam rooms</li>
+            <li>Restaurants, shops and other commercial work</li>
+            <li>Floors where the old layers may contain asbestos, until a licensed abatement firm has tested and cleared them</li>
+            <li>Anything outside San Francisco, Daly City and Brisbane</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band on-glaze band-flush" id="prices" aria-labelledby="prices-title">
+    <div class="wrap">
+      <h2 id="prices-title">What common jobs cost</h2>
+      <p class="lede">These prices cover labor and setting materials: backer board, waterproofing, mortar, grout and sealer. The tile itself is separate. Buy it yourself, or we order it and pass on the supplier’s invoice with no markup.</p>
+      <table class="prices" role="table" aria-labelledby="prices-title">
+        <thead role="rowgroup">
+          <tr role="row"><th scope="col" role="columnheader">Job</th><th scope="col" role="columnheader">What is included</th><th scope="col" role="columnheader">Price</th><th scope="col" role="columnheader">On site</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">Bathroom floor <small>up to 50 sq ft</small></th><td role="cell" class="what">Floor checked and flattened, backer board or membrane, tile set, grouted and sealed</td><td role="cell" class="cost">$1,300 to $2,300</td><td role="cell" class="days">3 days</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Kitchen or hallway floor <small>100 to 200 sq ft</small></th><td role="cell" class="what">The same, plus transitions at each doorway</td><td role="cell" class="cost">$2,700 to $6,300</td><td role="cell" class="days">4 to 5 days</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Kitchen backsplash <small>20 to 40 sq ft</small></th><td role="cell" class="what">Outlet boxes extended, tile set and grouted, caulked at the counter</td><td role="cell" class="cost">$950 to $2,050</td><td role="cell" class="days">2 days</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Tub surround <small>three walls, tub stays</small></th><td role="cell" class="what">New backer board and waterproofing, tile to the ceiling</td><td role="cell" class="cost">$3,450 to $4,900</td><td role="cell" class="days">4 to 5 days</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Shower walls <small>three walls, pan stays</small></th><td role="cell" class="what">New backer board and waterproofing, one niche, tile and grout</td><td role="cell" class="cost">$3,950 to $6,400</td><td role="cell" class="days">5 days</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Full shower rebuild <small>walls and floor</small></th><td role="cell" class="what">New pan with a curb, or a curbless floor. 24-hour flood test. Plumbing is your plumber’s bill.</td><td role="cell" class="cost">$8,500 to $14,000</td><td role="cell" class="days">8 to 10 days</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Regrout a shower</th><td role="cell" class="what">Old grout cut out, new grout, fresh caulk and sealer</td><td role="cell" class="cost">$650 to $1,200</td><td role="cell" class="days">1 to 2 days</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Small repair</th><td role="cell" class="what">Up to ten cracked or loose tiles replaced, if you have spares or we can find a match</td><td role="cell" class="cost">$350 to $700</td><td role="cell" class="days">Half a day</td></tr>
+        </tbody>
+      </table>
+      <div class="after-table">
+        <p>Pattern and tile size change the square-foot part of the price. Herringbone adds 25 percent and a diagonal layout adds 12. Tile that is 24 × 24 in adds 15 percent, mosaic sheets add 10, and 3 × 6 in subway adds 5. Taking out old tile adds $5 to $11 a square foot, depending on what it is stuck to, with a minimum of $200 to $650.</p>
+        <p>Site visits are free inside the service area. Labor is under a written two-year warranty, and shower waterproofing for five.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band on-slate" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <h2 id="process-title">From first call to final walkthrough</h2>
+      <ol class="steps" role="list">
+        <li><div><h3>You call or send the form</h3><p class="when">We reply within one working day</p><p>We ask about the room, the tile and your dates. Many jobs get a rough range on that first call.</p></div></li>
+        <li><div><h3>Site visit</h3><p class="when">Within 6 working days, about 40 minutes</p><p>We measure, check the floor for flatness and bounce, and look behind the old tile where we can. You hear then if the job needs a permit or a plumber.</p></div></li>
+        <li><div><h3>Written quote and layout drawing</h3><p class="when">2 working days after the visit</p><p>A fixed price, a start date, a list of what is and is not included, and a scale drawing showing where the cuts fall.</p></div></li>
+        <li><div><h3>You sign and pay the deposit</h3><p class="when">Whenever you are ready</p><p>The deposit is $1,000 or 10 percent of the price, whichever is less. That is the legal limit in California and we do not ask for more.</p></div></li>
+        <li><div><h3>Prep and dry lay</h3><p class="when">About 5 weeks after you sign</p><p>Floors and doorways are covered and demolition is done under plastic. Showers get a 24-hour flood test. Then the first rows go down dry and you approve them.</p></div></li>
+        <li><div><h3>Setting and grout</h3><p class="when">Monday to Friday, 8 am to 4:30 pm</p><p>One of us texts you each afternoon with what was done and what is next. Payments follow the work, and the last one waits for the walkthrough.</p></div></li>
+        <li><div><h3>Final walkthrough</h3><p class="when">The day after grout cures</p><p>We go over every surface together with a flashlight and a straightedge. Anything you mark with tape gets fixed before the last payment. You keep the spare tile and the grout color name.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band on-glaze" id="area" aria-labelledby="area-title">
+    <div class="wrap">
+      <h2 id="area-title">Where we work</h2>
+      <p class="lede">We work in San Francisco, mostly in the southeast, close to our workshop, and take some jobs in Daly City and Brisbane. The van does not cross a bridge.</p>
+      <div class="area">
+        <figure class="map">
+          <svg viewBox="0 0 280 280" role="img" aria-label="Map of San Francisco drawn as a tile mosaic. The southeast of the city, from the Mission and Potrero Hill down to Visitacion Valley, is marked as regular rounds. The rest of the city is marked as by arrangement."><path class="m-arr" d="M101 1h18v18h-18zM121 1h18v18h-18zM141 1h18v18h-18zM161 1h18v18h-18zM181 1h18v18h-18zM201 1h18v18h-18zM101 21h18v18h-18zM121 21h18v18h-18zM141 21h18v18h-18zM161 21h18v18h-18zM181 21h18v18h-18zM201 21h18v18h-18zM221 21h18v18h-18zM1 41h18v18h-18zM21 41h18v18h-18zM41 41h18v18h-18zM61 41h18v18h-18zM81 41h18v18h-18zM101 41h18v18h-18zM121 41h18v18h-18zM141 41h18v18h-18zM161 41h18v18h-18zM181 41h18v18h-18zM201 41h18v18h-18zM221 41h18v18h-18zM1 61h18v18h-18zM21 61h18v18h-18zM41 61h18v18h-18zM61 61h18v18h-18zM81 61h18v18h-18zM101 61h18v18h-18zM121 61h18v18h-18zM141 61h18v18h-18zM161 61h18v18h-18zM181 61h18v18h-18zM201 61h18v18h-18zM221 61h18v18h-18zM121 81h18v18h-18zM141 81h18v18h-18zM161 81h18v18h-18zM181 81h18v18h-18zM201 81h18v18h-18zM221 81h18v18h-18zM1 101h18v18h-18zM21 101h18v18h-18zM41 101h18v18h-18zM61 101h18v18h-18zM81 101h18v18h-18zM101 101h18v18h-18zM121 101h18v18h-18zM1 121h18v18h-18zM21 121h18v18h-18zM41 121h18v18h-18zM61 121h18v18h-18zM81 121h18v18h-18zM101 121h18v18h-18zM1 141h18v18h-18zM21 141h18v18h-18zM41 141h18v18h-18zM61 141h18v18h-18zM81 141h18v18h-18zM101 141h18v18h-18zM1 161h18v18h-18zM21 161h18v18h-18zM41 161h18v18h-18zM61 161h18v18h-18zM81 161h18v18h-18zM101 161h18v18h-18zM1 181h18v18h-18zM21 181h18v18h-18zM41 181h18v18h-18zM61 181h18v18h-18zM81 181h18v18h-18zM101 181h18v18h-18zM1 201h18v18h-18zM21 201h18v18h-18zM41 201h18v18h-18zM61 201h18v18h-18zM81 201h18v18h-18zM41 221h18v18h-18zM61 221h18v18h-18zM81 221h18v18h-18zM101 221h18v18h-18zM41 241h18v18h-18zM61 241h18v18h-18zM81 241h18v18h-18zM101 241h18v18h-18zM1 261h18v18h-18zM21 261h18v18h-18zM41 261h18v18h-18zM61 261h18v18h-18zM81 261h18v18h-18zM101 261h18v18h-18z"/><path class="m-park" d="M41 1h18v18h-18zM61 1h18v18h-18zM81 1h18v18h-18zM21 21h18v18h-18zM41 21h18v18h-18zM61 21h18v18h-18zM81 21h18v18h-18zM1 81h18v18h-18zM21 81h18v18h-18zM41 81h18v18h-18zM61 81h18v18h-18zM81 81h18v18h-18zM101 81h18v18h-18zM161 221h18v18h-18zM181 221h18v18h-18z"/><path class="m-home" d="M141 101h18v18h-18zM161 101h18v18h-18zM181 101h18v18h-18zM201 101h18v18h-18zM221 101h18v18h-18zM121 121h18v18h-18zM141 121h18v18h-18zM161 121h18v18h-18zM181 121h18v18h-18zM201 121h18v18h-18zM221 121h18v18h-18zM241 121h18v18h-18zM121 141h18v18h-18zM141 141h18v18h-18zM161 141h18v18h-18zM181 141h18v18h-18zM201 141h18v18h-18zM221 141h18v18h-18zM241 141h18v18h-18zM121 161h18v18h-18zM141 161h18v18h-18zM161 161h18v18h-18zM181 161h18v18h-18zM201 161h18v18h-18zM221 161h18v18h-18zM241 161h18v18h-18zM261 161h18v18h-18zM121 181h18v18h-18zM141 181h18v18h-18zM161 181h18v18h-18zM181 181h18v18h-18zM201 181h18v18h-18zM221 181h18v18h-18zM241 181h18v18h-18zM261 181h18v18h-18zM101 201h18v18h-18zM121 201h18v18h-18zM141 201h18v18h-18zM161 201h18v18h-18zM181 201h18v18h-18zM201 201h18v18h-18zM221 201h18v18h-18zM241 201h18v18h-18zM121 221h18v18h-18zM141 221h18v18h-18zM201 221h18v18h-18zM221 221h18v18h-18zM241 221h18v18h-18zM121 241h18v18h-18zM141 241h18v18h-18zM161 241h18v18h-18zM181 241h18v18h-18zM201 241h18v18h-18zM221 241h18v18h-18zM241 241h18v18h-18zM121 261h18v18h-18zM141 261h18v18h-18zM161 261h18v18h-18zM181 261h18v18h-18zM201 261h18v18h-18zM221 261h18v18h-18z"/><g aria-hidden="true"><text class="m-label" x="70" y="54">Richmond</text><text class="m-label on-park" x="60" y="93.5">Golden Gate Park</text><text class="m-label" x="60" y="154">Sunset</text><text class="m-label" x="130" y="14">Marina</text><text class="m-label" x="190" y="34">North Beach</text><text class="m-label on-home" x="170" y="134">Mission</text><text class="m-label on-home" x="230" y="174">Bayview</text><text class="m-label on-home" x="160" y="254">Excelsior</text><circle class="m-shop" cx="190" cy="210" r="5.5"/></g></svg>
+          <ul class="legend" aria-hidden="true">
+            <li><i style="background:var(--chalk)"></i>Regular rounds</li>
+            <li><i style="background:var(--cut)"></i>By arrangement</li>
+            <li><i style="background:var(--park)"></i>Parks</li>
+            <li><i class="ring"></i>Workshop</li>
+          </ul>
+        </figure>
+        <div class="hoods">
+          <h3>Regular rounds, no travel charge</h3>
+          <p>Portola, Excelsior, Bernal Heights, Glen Park, Noe Valley, the Castro, the Mission, Potrero Hill, Dogpatch, Bayview, Visitacion Valley, Sunnyside, Diamond Heights, Outer Mission and Crocker-Amazon.</p>
+          <h3>By arrangement, $85 a day for travel and parking</h3>
+          <p>The Sunset, the Richmond, Parkside, West Portal, Ingleside, Cole Valley, the Haight, Hayes Valley, the Western Addition, Pacific Heights, the Marina, Russian Hill, North Beach and SoMa. Also Daly City and Brisbane.</p>
+          <h3>Not covered</h3>
+          <p>The East Bay, Marin, and the Peninsula south of Brisbane. If your building has nowhere to park a van within a block, tell us on the first call and we will say whether we can make it work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band on-glaze band-flush" aria-labelledby="papers-title">
+    <div class="wrap two">
+      <div>
+        <h2 id="papers-title">License and insurance</h2>
+        <dl class="papers">
+          <div><dt>Contractor’s license</dt><dd>CSLB #0000000 (sample), classification <span class="nb">C-54</span>, ceramic and mosaic tile. You can look up any California contractor at <a href="https://www.cslb.ca.gov/">cslb.ca.gov</a> before you hire them.</dd></div>
+          <div><dt>Contractor’s bond</dt><dd>$25,000, as the state requires.</dd></div>
+          <div><dt>General liability</dt><dd>$1,000,000 per occurrence (sample policy). The certificate comes with your quote.</dd></div>
+          <div><dt>Workers’ compensation</dt><dd>Carried for our employee, as the law requires. Ask any contractor with staff to show you theirs.</dd></div>
+          <div><dt>Permits</dt><dd>Replacing tile like for like usually needs none. If the job moves plumbing or opens up a wall, it does, and we tell you at the site visit which permit and who pulls it.</dd></div>
+          <div><dt>Lead-safe work</dt><dd>Most houses here were built before 1978, so demolition is done under plastic with a HEPA vacuum and no dry sweeping.</dd></div>
+        </dl>
+      </div>
+      <div class="who">
+        <h2>Who does the work</h2>
+        <p class="lede">Drylay is two people: the owner, who holds the license, and one employee. One of us is on your job every day it runs.</p>
+        <p>We do not hand work to subcontractors, and we run one large job at a time, so yours is not left half finished while we start another.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="quote" aria-labelledby="quote-title">
+    <div class="wrap quote">
+      <div class="quote-intro">
+        <h2 id="quote-title">Request a quote</h2>
+        <p class="lede">Tell us about the room. We call back within one working day to ask a few questions and set up a site visit.</p>
+        <p>Prefer the phone? Call <a href="tel:+14155550163">(415) 555-0163</a>, Monday to Friday, 8 am to 4:30 pm. We are usually on a job, so leave a message and one of us calls back the same day.</p>
+      </div>
+      <form class="quote-form" id="quote-form" action="#quote" method="dialog">
+        <div class="field">
+          <label for="q-name">Your name</label>
+          <input type="text" id="q-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="q-contact">Phone or email</label>
+          <input type="text" id="q-contact" name="contact" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="q-hood">Neighborhood</label>
+          <select id="q-hood" name="neighborhood">
+            <optgroup label="Regular rounds">
+              <option>Portola</option><option>Excelsior</option><option>Bernal Heights</option><option>Glen Park</option><option>Noe Valley</option><option>The Castro</option><option>The Mission</option><option>Potrero Hill</option><option>Dogpatch</option><option>Bayview</option><option>Visitacion Valley</option><option>Sunnyside</option><option>Diamond Heights</option><option>Outer Mission</option><option>Crocker-Amazon</option>
+            </optgroup>
+            <optgroup label="By arrangement">
+              <option>Elsewhere in San Francisco</option><option>Daly City</option><option>Brisbane</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="field">
+          <label for="q-job">What needs tiling</label>
+          <select id="q-job" name="job">
+            <option value="floor">Bathroom floor</option>
+            <option value="shower">Shower or tub walls</option>
+            <option value="rebuild">Full shower rebuild</option>
+            <option value="splash">Kitchen backsplash</option>
+            <option value="bigfloor">Kitchen, entry or hallway floor</option>
+            <option value="repair">Repair or regrout</option>
+            <option value="other">Something else</option>
+          </select>
+        </div>
+        <div class="field wide">
+          <label for="q-notes">About the job</label>
+          <p class="hint" id="q-notes-hint">Rough size, the tile you have in mind, and anything odd about the room.</p>
+          <textarea id="q-notes" name="notes" aria-describedby="q-notes-hint"></textarea>
+        </div>
+        <div class="wide">
+          <button class="btn btn-go" type="submit">Request a quote</button>
+          <noscript><p class="small" style="margin-top:0.75rem">JavaScript is off, so this button does nothing. It would not send anything either way: this is a sample site.</p></noscript>
+        </div>
+        <div class="done wide" id="q-done" role="status" tabindex="-1" hidden>
+          <h3>Nothing was sent</h3>
+          <p id="q-done-text">This is a sample site, so the form does not go anywhere and no message was sent.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="on-slate">
+  <div class="wrap">
+    <p>Drylay Tile Setting. Workshop on San Bruno Avenue, Portola, San Francisco, CA 94134. <a href="tel:+14155550163">(415) 555-0163</a>. CSLB #0000000 (sample), <span class="nb">C-54</span>.</p>
+    <p>Sample site. Drylay Tile Setting is a fictional business, created to show what a small contractor's website can look like.</p>
+  </div>
+</footer>
+
+<script>
+/* The layout engine: pure functions, no DOM. Units are inches unless noted. */
+var Drylay = (function () {
+  "use strict";
+  var EPS = 1e-6;
+  var TILES = {
+    hex2:  { name: "2 in hexagon mosaic",  a: 2,  b: 2,  hex: true, price: 1.10, pace: 0.80 },
+    s36:   { name: "3 × 6 in subway tile", a: 6,  b: 3,  price: 1.05, pace: 0.85 },
+    s412:  { name: "4 × 12 in tile",       a: 12, b: 4,  price: 1.00, pace: 0.95 },
+    q8:    { name: "8 × 8 in tile",        a: 8,  b: 8,  price: 1.00, pace: 1.00 },
+    r1224: { name: "12 × 24 in tile",      a: 24, b: 12, price: 1.00, pace: 1.00 },
+    q24:   { name: "24 × 24 in tile",      a: 24, b: 24, price: 1.15, pace: 0.90 }
+  };
+  var PATTERNS = {
+    straight: { option: "Stacked, joints lined up", phrase: "stacked",          price: 1.00, pace: 1.00 },
+    brick:    { option: "Brick, rows offset",       phrase: "brick pattern",    price: 1.00, pace: 1.00 },
+    herring:  { option: "Herringbone",              phrase: "herringbone",      price: 1.25, pace: 0.70 },
+    diagonal: { option: "On the diagonal",          phrase: "on the diagonal",  price: 1.12, pace: 0.85 }
+  };
+  /* base and rate are [low, high] dollars; pace is square feet set per day; w and l are [min, max, start] feet */
+  var SURFACES = {
+    floor:  { noun: "floor",        base: [700, 900],   rate: [20, 27], demo: [6, 9],  demoMin: 350, demoDays: 1,   pace: 70, prep: 1, wName: "Width",    lName: "Length",       w: [3, 16, 5],  l: [3, 20, 8],   boxH: { wide: 520, narrow: 400 } },
+    shower: { noun: "shower walls", base: [1600, 2000], rate: [34, 44], demo: [8, 11], demoMin: 500, demoDays: 1,   pace: 45, prep: 2, wName: "Wall run", lName: "Tiled height", w: [6, 16, 11], l: [6, 9, 7.5], boxH: { wide: 410, narrow: 300 } },
+    splash: { noun: "backsplash",   base: [450, 600],   rate: [26, 36], demo: [5, 7],  demoMin: 200, demoDays: 0.5, pace: 40, prep: 0, wName: "Wall run", lName: "Tiled height", w: [4, 30, 14], l: [1, 4, 1.5], boxH: { wide: 270, narrow: 210 } }
+  };
+  var BOX = {
+    wide:   { w: 600, t: 62, l: 62, r: 22, b: 22, font: 17 },
+    narrow: { w: 360, t: 54, l: 50, r: 16, b: 18, font: 15 }
+  };
+
+  function patternsFor(tileKey) {
+    var t = TILES[tileKey];
+    if (t.hex) return [];
+    return t.a === t.b ? ["straight", "brick", "diagonal"] : ["straight", "brick", "herring"];
+  }
+  function f(v) { return String(Math.round(v * 10) / 10); }
+  function f2(v) { return String(Math.round(v * 100) / 100); }
+  function fmtFt(v) {
+    var ft = Math.floor(v + EPS), inch = Math.round((v - ft) * 12);
+    if (inch === 12) { ft += 1; inch = 0; }
+    return inch ? (ft ? ft + " ft " : "") + inch + " in" : ft + " ft";
+  }
+  function fmtIn(v) {
+    var q = Math.round(v * 4) / 4, whole = Math.floor(q), part = q - whole;
+    var frac = part === 0.25 ? "¼" : part === 0.5 ? "½" : part === 0.75 ? "¾" : "";
+    return (whole || !frac ? whole : "") + frac + "\u00A0in";
+  }
+  function money(n) { return "$" + n.toLocaleString("en-US"); }
+  function sqft(n) { return (Math.round(n * 10) / 10).toLocaleString("en-US") + " sq ft"; }
+
+  /* Width of the piece left between a joint at `pos` and the wall. A zero remainder means a whole tile. */
+  function edgePiece(pos, t) {
+    var r = ((pos % t) + t) % t;
+    return (r < EPS || t - r < EPS) ? t : r;
+  }
+  /* Slide the layout off the centre line by each candidate and keep the one
+     whose thinnest wall piece is widest. This is what a dry lay is for. */
+  function bestShift(span, t, offsets, shifts) {
+    var best = null;
+    shifts.forEach(function (c) {
+      var thin = Infinity;
+      offsets.forEach(function (o) {
+        var joint = span / 2 + c + o;
+        thin = Math.min(thin, edgePiece(joint, t), edgePiece(span - joint, t));
+      });
+      if (!best || thin > best.piece + EPS) best = { shift: c, piece: thin };
+    });
+    best.piece = Math.min(best.piece, span);
+    return best;
+  }
+
+  function plan(st, boxName) {
+    var S = SURFACES[st.surface], T = TILES[st.tile], box = BOX[boxName] || BOX.wide;
+    var boxH = S.boxH[boxName] || S.boxH.wide;
+    var pat = T.hex ? "sheet" : st.pattern;
+    var W = st.w * 12, L = st.l * 12;
+    var s = Math.min((box.w - box.l - box.r) / W, (boxH - box.t - box.b) / L);
+    var rw = W * s, rh = L * s;
+    var ox = box.l + (box.w - box.l - box.r - rw) / 2;
+    var oy = box.t + (boxH - box.t - box.b - rh) / 2;
+    var small = Math.min(T.a, T.b) * s;
+    var gap = small > 9 ? 1.4 : small > 4 ? 0.9 : 0.6;
+    var full = [], cut = [], nFull = 0, nCut = 0, clip = false;
+    var out = { pattern: pat, pieceX: null, pieceY: null, third: false };
+
+    function rect(x, y, w, h) {
+      var x0 = Math.max(x, 0), y0 = Math.max(y, 0), x1 = Math.min(x + w, W), y1 = Math.min(y + h, L);
+      if (x1 - x0 < EPS || y1 - y0 < EPS) return;
+      var isCut = (x1 - x0) < w - EPS || (y1 - y0) < h - EPS;
+      if (isCut) nCut++; else nFull++;
+      var pw = (x1 - x0) * s - gap, ph = (y1 - y0) * s - gap;
+      if (pw < 0.3 || ph < 0.3) return;
+      (isCut ? cut : full).push("M" + f(ox + x0 * s + gap / 2) + " " + f(oy + y0 * s + gap / 2) + "h" + f(pw) + "v" + f(ph) + "h" + f(-pw) + "z");
+    }
+    var cs = 1, sn = 0;
+    function turned(u, v, w, h) {
+      var gi = gap / (2 * s);
+      var c = [[u + gi, v + gi], [u + w - gi, v + gi], [u + w - gi, v + h - gi], [u + gi, v + h - gi]];
+      var minx = Infinity, maxx = -Infinity, miny = Infinity, maxy = -Infinity, inside = true, d = "";
+      for (var i = 0; i < 4; i++) {
+        var X = W / 2 + c[i][0] * cs - c[i][1] * sn, Y = L / 2 + c[i][0] * sn + c[i][1] * cs;
+        if (X < minx) minx = X; if (X > maxx) maxx = X; if (Y < miny) miny = Y; if (Y > maxy) maxy = Y;
+        if (X < -EPS || X > W + EPS || Y < -EPS || Y > L + EPS) inside = false;
+        d += (i ? "L" : "M") + f(ox + X * s) + " " + f(oy + Y * s);
+      }
+      if (maxx <= 0 || minx >= W || maxy <= 0 || miny >= L) return;
+      if (inside) nFull++; else nCut++;
+      (inside ? full : cut).push(d + "z");
+    }
+
+    var i, j, k, m;
+    if (pat === "straight" || pat === "brick") {
+      /* Courses run along the tile's long side, and along the long side of a floor. */
+      var tr = st.surface === "floor" && L > W;
+      var A = tr ? L : W, B = tr ? W : L, ta = T.a, tb = T.b;
+      var offs = [0], shifts = [0, ta / 2];
+      if (pat === "brick") {
+        out.third = T.a !== T.b && T.a >= 18;
+        offs = out.third ? [0, ta / 3, 2 * ta / 3] : [0, ta / 2];
+        shifts = [];
+        for (k = 0; k < 12; k++) shifts.push(k * ta / 12);
+      }
+      var ra = bestShift(A, ta, offs, shifts), rb = bestShift(B, tb, [0], [0, tb / 2]);
+      var b0 = B / 2 + rb.shift;
+      for (j = Math.floor(-b0 / tb + EPS); b0 + j * tb < B - EPS; j++) {
+        var a0 = A / 2 + ra.shift + offs[((j % offs.length) + offs.length) % offs.length];
+        for (i = Math.floor(-a0 / ta + EPS); a0 + i * ta < A - EPS; i++) {
+          if (tr) rect(b0 + j * tb, a0 + i * ta, tb, ta); else rect(a0 + i * ta, b0 + j * tb, ta, tb);
+        }
+      }
+      out.pieceX = tr ? rb.piece : ra.piece;
+      out.pieceY = tr ? ra.piece : rb.piece;
+      out.fullX = (tr ? tb : ta); out.fullY = (tr ? ta : tb);
+      out.steppedX = pat === "brick" && !tr;
+      out.steppedY = pat === "brick" && tr;
+    } else if (pat === "diagonal") {
+      clip = true; cs = sn = Math.SQRT1_2;
+      var t = T.a, n = Math.ceil(Math.sqrt(W * W + L * L) / 2 / t) + 1;
+      for (i = -n; i <= n; i++) for (j = -n; j <= n; j++) turned(i * t - t / 2, j * t - t / 2, t, t);
+    } else if (pat === "herring") {
+      /* Zigzags run along the long side of the room. */
+      clip = true; cs = Math.SQRT1_2; sn = L >= W ? Math.SQRT1_2 : -Math.SQRT1_2;
+      var l = T.a, w = T.b, R = Math.sqrt(W * W + L * L) / 2 + l, K = Math.ceil(R / w) + l / w;
+      for (k = -K; k <= K; k++) {
+        var base = k * w;
+        for (m = Math.ceil((-R - base - l - w) / (2 * l)); m <= Math.floor((R - base) / (2 * l)); m++) {
+          turned(base + m * 2 * l, base, l, w);
+          turned(base + l + m * 2 * l, base + w - l, w, l);
+        }
+      }
+    } else {
+      /* hexagon mosaic, points up, centered on the chalk lines */
+      clip = true;
+      var d = T.a, r = d / Math.sqrt(3), shrink = (d * s - gap) / (d * s), hx = d / 2 * s * shrink, rr = r * s * shrink;
+      var tail = "l" + f2(hx) + " " + f2(rr / 2) + "v" + f2(rr) + "l" + f2(-hx) + " " + f2(rr / 2) + "l" + f2(-hx) + " " + f2(-rr / 2) + "v" + f2(-rr) + "z";
+      var rowH = d * Math.sqrt(3) / 2;
+      for (j = Math.floor((-L / 2 - r) / rowH); j <= Math.ceil((L / 2 + r) / rowH); j++) {
+        var cy = L / 2 + j * rowH, xo = (j % 2) ? d / 2 : 0;
+        if (cy + r <= 0 || cy - r >= L) continue;
+        for (i = Math.floor((-W / 2 - d) / d); i <= Math.ceil((W / 2 + d) / d); i++) {
+          var cx = W / 2 + xo + i * d;
+          if (cx + d / 2 <= 0 || cx - d / 2 >= W) continue;
+          var whole = cx - d / 2 >= -EPS && cx + d / 2 <= W + EPS && cy - r >= -EPS && cy + r <= L + EPS;
+          if (whole) nFull++; else nCut++;
+          (whole ? full : cut).push("M" + f(ox + cx * s) + " " + f(oy + cy * s - rr) + tail);
+        }
+      }
+    }
+
+    var X0 = f(ox), Y0 = f(oy), RW = f(rw), RH = f(rh), mx = f(ox + rw / 2), my = f(oy + rh / 2);
+    var svg = '<rect class="dl-grout" x="' + X0 + '" y="' + Y0 + '" width="' + RW + '" height="' + RH + '"/>';
+    if (clip) svg += '<clipPath id="dl-clip"><rect x="' + X0 + '" y="' + Y0 + '" width="' + RW + '" height="' + RH + '"/></clipPath>';
+    svg += '<g' + (clip ? ' clip-path="url(#dl-clip)"' : '') + '><path class="dl-full" d="' + full.join("") + '"/><path class="dl-cut" d="' + cut.join("") + '"/></g>';
+    svg += '<rect class="dl-wall" x="' + X0 + '" y="' + Y0 + '" width="' + RW + '" height="' + RH + '"/>';
+    svg += '<path class="dl-chalk" pathLength="1" d="M' + mx + " " + f(oy - 13) + "V" + f(oy + rh + 13) + '"/>';
+    svg += '<path class="dl-chalk" pathLength="1" d="M' + f(ox - 13) + " " + my + "H" + f(ox + rw + 13) + '"/>';
+    var dy = oy - 26, dx = ox - 26;
+    function label(name, feet, span) {
+      var text = name + " " + fmtFt(feet);
+      return text.length * box.font * 0.55 > span + 24 ? fmtFt(feet) : text;
+    }
+    svg += '<path class="dl-dim" d="M' + X0 + " " + f(dy) + "h" + RW +
+      "M" + X0 + " " + f(oy - 7) + "V" + f(dy - 6) + "M" + f(ox + rw) + " " + f(oy - 7) + "V" + f(dy - 6) +
+      "M" + f(ox - 4) + " " + f(dy + 4) + "l8 -8M" + f(ox + rw - 4) + " " + f(dy + 4) + "l8 -8" +
+      "M" + f(dx) + " " + Y0 + "v" + RH +
+      "M" + f(ox - 7) + " " + Y0 + "H" + f(dx - 6) + "M" + f(ox - 7) + " " + f(oy + rh) + "H" + f(dx - 6) +
+      "M" + f(dx - 4) + " " + f(oy + 4) + "l8 -8M" + f(dx - 4) + " " + f(oy + rh + 4) + 'l8 -8"/>';
+    svg += '<text class="dl-dimtext" font-size="' + box.font + '" text-anchor="middle" x="' + mx + '" y="' + f(dy - 9) + '">' + label(S.wName, st.w, rw) + "</text>";
+    svg += '<text class="dl-dimtext" font-size="' + box.font + '" text-anchor="middle" transform="rotate(-90 ' + f(dx - 9) + " " + my + ')" x="' + f(dx - 9) + '" y="' + my + '">' + label(S.lName, st.l, rh) + "</text>";
+
+    out.svg = svg;
+    out.viewBox = "0 0 " + box.w + " " + boxH;
+    out.full = nFull; out.cuts = nCut;
+    return out;
+  }
+
+  function wallText(p) {
+    if (p.pattern === "sheet") return "Sheets are centered on the chalk lines and trimmed where they meet the walls.";
+    if (p.pattern === "diagonal" || p.pattern === "herring") return "Every piece along a wall is a cut. The pattern is centered on the chalk lines so opposite walls match.";
+    function side(piece, fullSize, stepped) {
+      if (stepped) return "cuts step row by row, none thinner than " + fmtIn(piece);
+      return Math.abs(piece - fullSize) < EPS ? "whole tiles" : fmtIn(piece) + " pieces";
+    }
+    var x = side(p.pieceX, p.fullX, p.steppedX), y = side(p.pieceY, p.fullY, p.steppedY);
+    var text = (x === "whole tiles" && y === "whole tiles")
+      ? "No cuts. Whole tiles fit in both directions."
+      : "Left and right: " + x + ". Top and bottom: " + y + ".";
+    if (p.third) text += " Rows are offset by a third, because long tiles bow a little and a half offset shows it.";
+    return text;
+  }
+
+  function tally(st, p) {
+    var S = SURFACES[st.surface], T = TILES[st.tile];
+    var P = T.hex ? { price: 1, pace: 1 } : PATTERNS[st.pattern];
+    var area = st.w * st.l, each = T.a * T.b / 144;
+    var lo = S.base[0] + S.rate[0] * area * T.price * P.price;
+    var hi = S.base[1] + S.rate[1] * area * T.price * P.price;
+    var days = S.prep + area / (S.pace * T.pace * P.pace) + 1;
+    if (st.demo) {
+      lo += Math.max(S.demoMin, S.demo[0] * area);
+      hi += Math.max(S.demoMin * 1.3, S.demo[1] * area);
+      days += S.demoDays;
+    }
+    lo = Math.floor(lo / 50) * 50; hi = Math.ceil(hi / 50) * 50;
+    days = Math.max(1, Math.ceil(days - 0.25));
+
+    var order, orderNote, orderArea;
+    if (T.hex) {
+      orderArea = Math.ceil(area * 1.1);
+      order = orderArea + " sheets";
+      orderNote = "One square foot each. That is the area plus 10 percent for trimming and spares.";
+    } else if (p.pattern === "straight" || p.pattern === "brick") {
+      var pieces = p.full + p.cuts, spare = Math.max(1, Math.ceil(pieces * 0.05)), count = pieces + spare;
+      orderArea = count * each;
+      order = count + " tiles, about " + sqft(orderArea);
+      orderNote = p.full + " whole, " + p.cuts + " cut from a tile each, " + spare + " spare.";
+    } else {
+      var n = Math.ceil(area * 1.15 / each);
+      orderArea = n * each;
+      order = n + " tiles, about " + sqft(orderArea);
+      orderNote = "The area plus 15 percent, because every piece along a wall is a cut.";
+    }
+    var tLo = Math.round(orderArea * 6 / 10) * 10, tHi = Math.round(orderArea * 15 / 10) * 10;
+    var phrase = T.hex ? "" : (p.third ? "brick pattern with rows offset by a third" : PATTERNS[st.pattern].phrase);
+    var size = fmtFt(st.w) + " × " + fmtFt(st.l) + " " + S.noun;
+    var shown = "Shown: " + size + ", " + T.name + (phrase ? ", " + phrase : "") + ". ";
+    var aria = "Scale layout drawing: " + S.noun + ", " + fmtFt(st.w) + " by " + fmtFt(st.l) + ", in " + T.name.replace(/×/g, "by") +
+      (phrase ? ", " + phrase : "") + ". " + wallText(p);
+    return {
+      area: sqft(area), order: order, orderNote: orderNote, walls: wallText(p),
+      labor: money(lo) + " to " + money(hi), tileCost: money(tLo) + " to " + money(tHi),
+      days: "About " + days, shown: shown, aria: aria,
+      summary: "From the layout tool: " + size + " (" + sqft(area) + "), " + T.name + (phrase ? ", " + phrase : "") +
+        ". Old tile to remove: " + (st.demo ? "yes" : "no") + ". Rough range shown: " + money(lo) + " to " + money(hi) + " for labor and setting materials."
+    };
+  }
+
+  return { TILES: TILES, PATTERNS: PATTERNS, SURFACES: SURFACES, patternsFor: patternsFor, plan: plan, tally: tally, fmtFt: fmtFt, bestShift: bestShift };
+})();
+
+/* Page wiring. Without JavaScript the drawing and tally above stay as one worked example. */
+(function () {
+  "use strict";
+  if (typeof document === "undefined") return;
+  var $ = function (id) { return document.getElementById(id); };
+  var svg = $("dl-svg"), controls = $("dl-controls");
+  if (svg && controls && window.requestAnimationFrame) {
+    var st = { surface: "floor", w: 5, l: 8, tile: "r1224", pattern: "brick", demo: false };
+    var kept = {}, wantPattern = "brick", boxName = "", queued = false, last = null;
+    var wIn = $("dl-w"), lIn = $("dl-l"), tileSel = $("dl-tile"), patSel = $("dl-pattern");
+
+    var setSurface = function (key) {
+      kept[st.surface] = [st.w, st.l];
+      st.surface = key;
+      var S = Drylay.SURFACES[key], v = kept[key] || [S.w[2], S.l[2]];
+      wIn.min = S.w[0]; wIn.max = S.w[1]; wIn.value = st.w = v[0];
+      lIn.min = S.l[0]; lIn.max = S.l[1]; lIn.value = st.l = v[1];
+      $("dl-w-name").textContent = S.wName;
+      $("dl-l-name").textContent = S.lName;
+    };
+    var setPatterns = function () {
+      var list = Drylay.patternsFor(st.tile);
+      patSel.textContent = "";
+      if (!list.length) {
+        patSel.add(new Option("Mosaic sheets, laid straight", "sheet"));
+        patSel.disabled = true;
+        return;
+      }
+      patSel.disabled = false;
+      list.forEach(function (key) { patSel.add(new Option(Drylay.PATTERNS[key].option, key)); });
+      st.pattern = list.indexOf(wantPattern) >= 0 ? wantPattern : list[0];
+      patSel.value = st.pattern;
+    };
+    var render = function () {
+      queued = false;
+      var width = svg.getBoundingClientRect().width;
+      boxName = width && width < 470 ? "narrow" : "wide";
+      var p = Drylay.plan(st, boxName), t = Drylay.tally(st, p);
+      svg.setAttribute("viewBox", p.viewBox);
+      svg.setAttribute("aria-label", t.aria);
+      svg.innerHTML = p.svg;
+      $("dl-w-out").textContent = Drylay.fmtFt(st.w);
+      $("dl-l-out").textContent = Drylay.fmtFt(st.l);
+      wIn.setAttribute("aria-valuetext", Drylay.fmtFt(st.w));
+      lIn.setAttribute("aria-valuetext", Drylay.fmtFt(st.l));
+      $("dl-shown").textContent = t.shown;
+      $("dl-area").textContent = t.area;
+      $("dl-order").textContent = t.order;
+      $("dl-order-note").textContent = t.orderNote;
+      $("dl-walls").textContent = t.walls;
+      $("dl-tilecost").textContent = t.tileCost;
+      $("dl-days").textContent = t.days;
+      if ($("dl-labor").textContent !== t.labor) $("dl-labor").textContent = t.labor;
+      last = t;
+    };
+    var queue = function () { if (!queued) { queued = true; requestAnimationFrame(render); } };
+
+    controls.addEventListener("input", function (e) {
+      svg.classList.remove("dl-snap");
+      var el = e.target;
+      if (el.name === "surface") setSurface(el.value);
+      else if (el === wIn) st.w = parseFloat(wIn.value);
+      else if (el === lIn) st.l = parseFloat(lIn.value);
+      else if (el === tileSel) { st.tile = tileSel.value; setPatterns(); }
+      else if (el === patSel) { st.pattern = wantPattern = patSel.value; }
+      else if (el.id === "dl-demo") st.demo = el.checked;
+      queue();
+    });
+    controls.addEventListener("submit", function (e) { e.preventDefault(); });
+
+    /* Browsers can restore form state on reload, so read the controls rather than trust the defaults. */
+    var picked = controls.querySelector('input[name="surface"]:checked');
+    if (picked && picked.value !== "floor") { st.surface = picked.value; }
+    var S0 = Drylay.SURFACES[st.surface];
+    wIn.min = S0.w[0]; wIn.max = S0.w[1]; lIn.min = S0.l[0]; lIn.max = S0.l[1];
+    if (st.surface !== "floor") { wIn.value = S0.w[2]; lIn.value = S0.l[2]; }
+    st.w = parseFloat(wIn.value); st.l = parseFloat(lIn.value);
+    $("dl-w-name").textContent = S0.wName; $("dl-l-name").textContent = S0.lName;
+    st.tile = tileSel.value; st.demo = $("dl-demo").checked;
+    setPatterns();
+
+    controls.hidden = false;
+    $("dl-use").hidden = false;
+    svg.classList.add("dl-live", "dl-snap");
+    render();
+    if (window.ResizeObserver) {
+      new ResizeObserver(function () {
+        var width = svg.getBoundingClientRect().width;
+        if ((width && width < 470 ? "narrow" : "wide") !== boxName) queue();
+      }).observe(svg);
+    }
+
+    $("dl-use").addEventListener("click", function () {
+      if (queued) render();
+      if (!last) return;
+      var notes = $("q-notes"), job = $("q-job");
+      var rest = notes.value.replace(/^From the layout tool:[^\n]*\n*/, "");
+      notes.value = last.summary + (rest ? "\n\n" + rest : "");
+      job.value = st.surface === "floor" ? (st.w * st.l > 60 ? "bigfloor" : "floor") : st.surface;
+      $("quote").scrollIntoView();
+      $("q-name").focus({ preventScroll: true });
+    });
+  }
+
+  /* Quote request: nothing leaves the page. */
+  var form = $("quote-form");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var first = $("q-name").value.trim().split(/\s+/)[0];
+      var done = $("q-done");
+      $("q-done-text").textContent = "This is a sample site, so the form does not go anywhere and no message was sent. " +
+        "On a real site" + (first ? ", " + first + "," : "") + " you would hear back from us within one working day.";
+      done.hidden = false;
+      done.focus();
+    });
+  }
+})();
+</script>
+</body>
+</html>

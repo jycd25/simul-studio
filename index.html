@@ -1,0 +1,665 @@
+<!doctype html>
+<!--
+  PLACEHOLDERS: fill each with one find-and-replace across this file.
+
+    Simul Evolution LLC     the studio's trading name (page title, masthead, footer, structured data)
+    simul.evolution@gmail.com     the address enquiries go to (every email link, the start section, footer, structured data)
+    4539 N 22nd St Ste N, Phoenix, AZ 85016   the postal address, on one line (footer, structured data)
+
+  Notes
+  - simul.evolution@gmail.com sits inside mailto: links, so replace it with a bare address (no spaces, no angle brackets).
+  - 4539 N 22nd St Ste N, Phoenix, AZ 85016 also sits inside a JSON block in the head, so avoid double quotes and line breaks in it.
+  - The sample-work section links to ../portfolio/lowtide-auto/, ../portfolio/contractor/ and ../portfolio/studio/.
+-->
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simul Evolution LLC | Small-business websites, fixed price, San Francisco</title>
+<meta name="description" content="Websites for small businesses, built in San Francisco. Three fixed prices: $350, $750 and $950. A working draft within two days, and you pay nothing if you don't like it.">
+<meta name="theme-color" content="#1A4B3A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231A4B3A'/%3E%3Cpath d='M6 10l4 13 6-9 6 9 4-13' fill='none' stroke='%23fff' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@700;800&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Simul Evolution LLC",
+  "description": "Websites for small businesses at a fixed price.",
+  "email": "simul.evolution@gmail.com",
+  "address": "4539 N 22nd St Ste N, Phoenix, AZ 85016",
+  "areaServed": "San Francisco, CA",
+  "priceRange": "$350 to $950",
+  "makesOffer": [
+    { "@type": "Offer", "name": "One page", "price": "350", "priceCurrency": "USD", "description": "Single-page site: services, prices, hours, contact. Delivered in 3 working days." },
+    { "@type": "Offer", "name": "Standard", "price": "750", "priceCurrency": "USD", "description": "Up to five pages, quote or booking form, search basics. Delivered in 5 working days." },
+    { "@type": "Offer", "name": "Rebuild", "price": "950", "priceCurrency": "USD", "description": "Standard, plus moving the content over from an existing site and redirecting the old addresses. Delivered in 7 working days." }
+  ]
+}
+</script>
+<style>
+  :root {
+    /* ground and surfaces */
+    --fog: #ECEFEA;
+    --paper: #FAFBF8;
+    --concrete: #D2D5CE;
+    --joint: #A9AFA7;
+    --rule: #BCC3BB;
+    /* paint and ink */
+    --paint: #1A4B3A;
+    --paint-deep: #123628;
+    --ink: #1C2422;
+    --muted: #4A5853;
+    --primer: #B5431F;
+    /* the street: stucco, glass, lamplight */
+    --pink: #E8C2B6;
+    --butter: #EBDCA4;
+    --mint: #BDD8C6;
+    --sky: #BFD4DF;
+    --glass: #D5E1E3;
+    --lamp: #F3CF73;
+    --glass-shop: var(--glass);
+    --up-lit: var(--glass);
+
+    --display: "Besley", "Rockwell", "Georgia", serif;
+    --body: "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", Arial, sans-serif;
+    --edge: clamp(1.125rem, 5vw, 4rem);
+    --gap: clamp(3rem, 7vw, 5.5rem);
+  }
+  /* After dark in San Francisco the script below switches the lights on. */
+  html[data-lights="on"] { --glass-shop: var(--lamp); --up-lit: var(--lamp); }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
+  body {
+    margin: 0;
+    background: var(--fog);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 var(--body);
+  }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  [hidden] { display: none !important; }
+  h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
+  h1 { font-weight: 800; font-size: clamp(2.2rem, 1.2rem + 4.6vw, 3.9rem); line-height: 1.05; letter-spacing: -0.015em; color: var(--paint); }
+  h1 span { display: block; }
+  h2 { font-weight: 800; font-size: clamp(1.7rem, 1.2rem + 2.2vw, 2.5rem); line-height: 1.1; letter-spacing: -0.01em; color: var(--paint); }
+  h3 { font-weight: 700; font-size: 1.25rem; line-height: 1.25; }
+  p { max-width: 38em; text-wrap: pretty; }
+  a { color: var(--paint); text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+  a:hover { color: var(--paint-deep); text-decoration-thickness: 3px; }
+  :focus-visible { outline: 3px solid var(--primer); outline-offset: 3px; border-radius: 2px; }
+  ::selection { background: var(--paint); color: #fff; }
+
+  .skip { position: absolute; left: -999px; top: 0; z-index: 10; background: var(--paper); padding: 0.6rem 1rem; }
+  .skip:focus { left: 0.5rem; top: 0.5rem; }
+
+  .wrap { max-width: 74rem; margin-inline: auto; padding-inline: var(--edge); }
+  .sec { padding-block: var(--gap); }
+  .on-paper { background: var(--paper); }
+  .intro { margin-top: 0.9rem; }
+
+  /* section heading in a left rail on wide screens */
+  .rail > h2 { margin-bottom: 1.5rem; }
+
+  /* masthead */
+  .mast { display: flex; align-items: baseline; justify-content: space-between; gap: 0 1.5rem; flex-wrap: wrap; padding-block: 0.45rem; }
+  .wordmark { display: inline-block; padding-block: 0.75rem; font: 800 1.1rem/1.2 var(--display); color: var(--ink); text-decoration: none; overflow-wrap: anywhere; min-width: 0; }
+  .wordmark:hover { color: var(--paint); }
+  .mast-what { display: none; color: var(--muted); font-size: 1rem; }
+  .mast-mail { display: inline-block; font-weight: 600; white-space: nowrap; padding-block: 0.6rem; }
+
+  /* buttons: painted boards, not pills */
+  .btn {
+    display: inline-block; text-align: center; text-decoration: none;
+    font: 600 1.125rem/1.2 var(--body);
+    padding: 0.95rem 1.5rem;
+    background: var(--paint); color: #fff;
+    border: 2px solid var(--paint); border-radius: 4px;
+  }
+  .btn:hover { background: var(--paint-deep); border-color: var(--paint-deep); color: #fff; }
+  .btn-plain { background: transparent; color: var(--paint); }
+  .btn-plain:hover { background: var(--paint); color: #fff; }
+  button.btn { cursor: pointer; }
+
+  /* hero */
+  .hero-copy { padding-block: clamp(1.5rem, 4.5vw, 3.25rem) clamp(2rem, 5vw, 3rem); }
+  .hero-sub { display: grid; gap: 1.6rem; margin-top: clamp(1.25rem, 3vw, 2rem); }
+  .lede { font-size: clamp(1.15rem, 1rem + 0.7vw, 1.35rem); line-height: 1.5; max-width: 32em; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.5rem; }
+  .actions a:not(.btn) { display: inline-block; font-weight: 600; padding-block: 0.6rem; }
+  .already { margin-top: 1.1rem; color: var(--muted); max-width: 30em; }
+
+  /* the street */
+  .street-clip { max-width: 2400px; margin-inline: auto; }
+  .street-svg { display: block; width: 100%; height: clamp(15rem, 27vw, 34rem); }
+  .sidewalk {
+    height: 1.15rem;
+    border-top: 3px solid var(--ink);
+    border-bottom: 3px solid var(--joint);
+    background: var(--concrete) repeating-linear-gradient(90deg, transparent 0 7.5rem, var(--joint) 7.5rem calc(7.5rem + 2px));
+  }
+  .street figcaption { padding-top: 0.7rem; font-size: 1rem; color: var(--muted); }
+
+  /* drawing parts, shared by the street and the sample shopfronts */
+  [class^="s-"] { stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .s-wall { fill: var(--wall, var(--paper)); }
+  .s-trim, .s-roll { fill: var(--paper); }
+  .s-fascia { fill: var(--fascia, var(--paper)); }
+  .s-door { fill: var(--door, var(--ink)); }
+  .s-up { fill: var(--up, var(--glass)); }
+  .s-shop { fill: var(--glass-shop); }
+  .s-line { fill: none; }
+  .s-stripe { fill: var(--stripe, var(--primer)); stroke: none; }
+  .s-own { fill: var(--paint); }
+  .sign { font: 700 21px var(--display); text-anchor: middle; fill: var(--ink); letter-spacing: 0.02em; }
+  .sign-light { fill: var(--paper); }
+  .sign-own { font: 800 38px var(--display); text-anchor: middle; fill: var(--paper); letter-spacing: 0.01em; }
+  .sign-card { font: 700 17px var(--display); text-anchor: middle; fill: var(--ink); }
+
+  /* prices: one posted board, three columns */
+  .board { margin-top: 2rem; background: var(--paper); border: 3px solid var(--paint); border-radius: 6px; display: grid; }
+  .pkg { padding: 1.35rem 1.2rem 1.5rem; display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; align-items: baseline; }
+  .pkg + .pkg { border-top: 3px solid var(--paint); }
+  .pkg h3 { font-size: 1.4rem; }
+  .price { font: 800 clamp(2.6rem, 11vw, 3.4rem)/1 var(--display); color: var(--paint); letter-spacing: -0.02em; }
+  .when, .covers, .ask { grid-column: 1 / -1; }
+  .when { margin-top: 0.5rem; font-weight: 600; }
+  .covers { margin-top: 0.5rem; }
+  .ask { margin-top: 0.5rem; font-weight: 600; justify-self: start; padding-block: 0.6rem; }
+
+  .gets-head { margin-top: clamp(2.25rem, 5vw, 3.25rem); font-size: 1.4rem; color: var(--paint); }
+  .gets { margin-top: 1.1rem; column-gap: 3.5rem; }
+  .gets li { position: relative; padding-left: 1.6rem; max-width: 34em; break-inside: avoid; }
+  .gets li + li { margin-top: 0.75rem; }
+  .gets li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 0.7rem; height: 0.7rem; background: var(--paint); }
+
+  /* how it works: a real sequence, numbered like doors along a street */
+  .steps { counter-reset: step; display: grid; gap: 1.75rem; max-width: 42rem; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 1.15rem; align-items: start; }
+  .steps li::before {
+    content: counter(step);
+    display: grid; place-items: center; height: 3.5rem;
+    background: var(--paint); color: #fff;
+    border-radius: 5px;
+    font: 800 1.75rem/1 var(--display);
+  }
+  .steps p { margin-top: 0.3rem; }
+
+  /* sample work: three shopfronts on one pavement */
+  .samples { display: grid; gap: 1.5rem 0; margin-top: 1.25rem; }
+  .sample { position: relative; }
+  .plot { border-bottom: 3px solid var(--ink); }
+  .shop-svg { display: block; height: 10rem; width: auto; max-width: 100%; }
+  .sample-text { padding: 1rem 1.5rem 0 0; }
+  .sample h3 { font-size: 1.35rem; }
+  .sample h3 a::after { content: ""; position: absolute; inset: 0; }
+  .kind { margin-top: 0.3rem; font-weight: 600; color: var(--muted); }
+  .sample-text p + p { margin-top: 0.5rem; }
+
+  /* the plain statement about AI */
+  .on-paint { background: var(--paint); color: #E4EEE8; }
+  .on-paint h2 { color: #fff; }
+  .on-paint :focus-visible { outline-color: var(--lamp); }
+  .say { font: 500 clamp(1.2rem, 1rem + 1vw, 1.5rem)/1.45 var(--body); color: #fff; max-width: 30em; }
+  .say + p { margin-top: 1rem; }
+
+  /* straight answers */
+  .answers > div { padding-block: 1.15rem; border-top: 2px solid var(--rule); }
+  .answers > div:first-child { border-top: 0; padding-top: 0; }
+  .answers > div:last-child { padding-bottom: 0; }
+  .answers dt { font: 700 1.2rem/1.3 var(--display); color: var(--ink); }
+  .answers dd { margin-top: 0.35rem; max-width: 38em; }
+
+  /* start */
+  .start p { margin-top: 0.9rem; }
+  .start .address { margin-top: 0.6rem; max-width: none; }
+  .address a { display: inline-block; max-width: 100%; padding-block: 0.65rem; font: 800 clamp(1.3rem, 5.4vw, 2.4rem)/1.2 var(--display); overflow-wrap: anywhere; }
+  .start .actions { margin-top: 0.75rem; }
+  .start .copied { margin-top: 0.6rem; min-height: 1.6em; font-weight: 600; color: var(--paint); }
+  .send-head { margin-top: 1.75rem; font-size: 1.2rem; }
+  .send { margin-top: 0.7rem; display: grid; gap: 0.45rem; }
+  .send li { position: relative; padding-left: 1.6rem; max-width: 34em; }
+  .send li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 0.7rem; height: 0.7rem; background: var(--paint); }
+
+  /* footer: the pavement, with the maker's stamp San Francisco contractors press into wet concrete */
+  footer { background: var(--concrete); border-top: 3px solid var(--ink); padding-block: 2rem 2.5rem; font-size: 1rem; }
+  .foot { display: grid; gap: 1.75rem; align-items: center; }
+  .foot p + p { margin-top: 0.1rem; }
+  .foot .name { font: 800 1.15rem/1.3 var(--display); overflow-wrap: anywhere; }
+  .foot .note { margin-top: 0.5rem; max-width: 34em; }
+  .foot a { display: inline-block; max-width: 100%; padding-block: 0.6rem; color: var(--ink); overflow-wrap: anywhere; }
+  .stamp {
+    justify-self: start;
+    display: grid; justify-items: center; gap: 0.1rem;
+    padding: 0.85rem 1.4rem; max-width: 100%;
+    border: 3px solid #9DA39B; border-radius: 0.6rem;
+    color: #525852; text-align: center; overflow-wrap: anywhere;
+    font: 700 1.2rem/1.25 var(--display);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+    box-shadow: inset 0 2px 0 rgba(28, 36, 34, 0.1), 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+
+  @media (min-width: 48em) {
+    body { font-size: 1.125rem; }
+    .wordmark { font-size: 1.3rem; }
+    .mast-what { display: block; }
+    .gets { columns: 2; }
+    .samples { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .shop-svg { height: 12rem; }
+    .foot { grid-template-columns: minmax(0, 1fr) auto; }
+    .stamp { justify-self: end; }
+  }
+  @media (min-width: 54em) {
+    .board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pkg { display: flex; flex-direction: column; align-items: flex-start; padding: 1.75rem 1.75rem 2rem; }
+    .pkg + .pkg { border-top: 0; border-left: 3px solid var(--paint); }
+    .price { margin-top: 0.6rem; font-size: clamp(3.2rem, 5.6vw, 4.5rem); }
+    .when { margin-top: 0.9rem; }
+    .ask { margin-top: auto; padding-top: 1.25rem; padding-bottom: 0.3rem; }
+  }
+  @media (min-width: 62em) {
+    .hero-sub { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 4rem; align-items: start; }
+    .rail { display: grid; grid-template-columns: 15rem minmax(0, 1fr); column-gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+    .rail > h2 { margin-bottom: 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+    .btn { transition: background-color 0.15s ease, color 0.15s ease; }
+    .s-shop, .s-up { transition: fill 0.8s ease; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap mast">
+  <a class="wordmark" href="#top">Simul Evolution LLC</a>
+  <p class="mast-what">A website shop in San Francisco</p>
+  <a class="mast-mail" href="mailto:simul.evolution@gmail.com?subject=Website%20for%20my%20business">Email me</a>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="offer">
+    <div class="wrap hero-copy">
+      <h1 id="offer"><span>Websites for small businesses.</span> <span>Fixed price.</span> <span>Live in 3 to 7 working days.</span></h1>
+      <div class="hero-sub">
+        <p class="lede">I build websites for repair shops, contractors, clinics, studios and restaurants: you get a fixed price before I start, and a live site 3 to 7 working days after you send me your details, depending on the package.</p>
+        <div>
+          <div class="actions">
+            <a class="btn" href="mailto:simul.evolution@gmail.com?subject=Website%20for%20my%20business&amp;body=Business%20name%3A%0D%0ACurrent%20website%2C%20if%20any%3A%0D%0AWhat%20I%20need%3A%0D%0A">Email me to start</a>
+            <a href="#prices">See the three prices</a>
+          </div>
+          <p class="already">Had an email from me? It links to a first draft of your homepage. If you don’t like the draft, you pay nothing.</p>
+        </div>
+      </div>
+    </div>
+
+    <figure class="street">
+      <div class="street-clip">
+        <svg class="street-svg" viewBox="0 0 2400 440" preserveAspectRatio="xMidYMax slice" role="img" aria-labelledby="street-title">
+          <title id="street-title">A drawing of a San Francisco shopping street. Between a tailor and a dentist’s office sits a small shop with a green sign that reads Websites and a card in the window that reads Fixed price.</title>
+          <defs>
+            <!-- three storeys, two bay windows, shop below, separate door to the flats -->
+            <g id="b-bay">
+              <rect class="s-wall" x="0" y="16" width="250" height="364"/>
+              <rect class="s-trim" x="-6" y="0" width="262" height="18"/>
+              <path class="s-line" d="M0 30h250"/>
+              <rect class="s-wall" x="20" y="48" width="96" height="196"/>
+              <rect class="s-up" x="36" y="62" width="64" height="68"/>
+              <rect class="s-up" x="36" y="156" width="64" height="68"/>
+              <path class="s-line" d="M36 96h64M36 190h64"/>
+              <rect class="s-trim" x="16" y="240" width="104" height="10"/>
+              <rect class="s-wall" x="134" y="48" width="96" height="196"/>
+              <rect class="s-up" x="150" y="62" width="64" height="68"/>
+              <rect class="s-up" x="150" y="156" width="64" height="68"/>
+              <path class="s-line" d="M150 96h64M150 190h64"/>
+              <rect class="s-trim" x="130" y="240" width="104" height="10"/>
+              <rect class="s-fascia" x="0" y="260" width="250" height="34"/>
+              <rect class="s-trim" x="0" y="294" width="250" height="86"/>
+              <rect class="s-door" x="16" y="308" width="44" height="72"/>
+              <rect class="s-shop" x="24" y="316" width="28" height="34"/>
+              <rect class="s-shop" x="74" y="308" width="112" height="54"/>
+              <rect class="s-door" x="200" y="308" width="36" height="72"/>
+            </g>
+            <!-- two storeys, flat front -->
+            <g id="b-flat">
+              <rect class="s-wall" x="0" y="14" width="210" height="286"/>
+              <rect class="s-trim" x="-5" y="0" width="220" height="16"/>
+              <rect class="s-up" x="20" y="44" width="46" height="78"/>
+              <rect class="s-up" x="82" y="44" width="46" height="78"/>
+              <rect class="s-up" x="144" y="44" width="46" height="78"/>
+              <path class="s-line" d="M20 83h46M82 83h46M144 83h46"/>
+              <rect class="s-fascia" x="0" y="152" width="210" height="36"/>
+              <rect class="s-trim" x="0" y="188" width="210" height="112"/>
+              <rect class="s-shop" x="14" y="202" width="118" height="68"/>
+              <rect class="s-door" x="146" y="202" width="48" height="98"/>
+              <rect class="s-shop" x="154" y="212" width="32" height="42"/>
+            </g>
+            <!-- single-storey garage with a stepped parapet and a roll-up door -->
+            <g id="b-garage">
+              <path class="s-wall" d="M0 230V44h66V18h158v26h66v186z"/>
+              <rect class="s-fascia" x="36" y="56" width="218" height="38"/>
+              <rect class="s-roll" x="22" y="112" width="156" height="118"/>
+              <path class="s-line" d="M22 128h156M22 144h156M22 160h156M22 176h156M22 192h156M22 208h156"/>
+              <rect class="s-door" x="198" y="130" width="42" height="100"/>
+              <rect class="s-shop" x="205" y="140" width="28" height="36"/>
+              <rect class="s-shop" x="250" y="130" width="26" height="46"/>
+            </g>
+            <!-- single-storey shop with an awning -->
+            <g id="b-low">
+              <rect class="s-wall" x="0" y="14" width="230" height="196"/>
+              <rect class="s-trim" x="-5" y="0" width="240" height="16"/>
+              <rect class="s-fascia" x="14" y="30" width="202" height="36"/>
+              <rect class="s-trim" x="8" y="84" width="214" height="26"/>
+              <path class="s-stripe" d="M9 85h23v24H9zM56 85h24v24H56zM104 85h24v24h-24zM152 85h24v24h-24zM200 85h21v24h-21z"/>
+              <rect class="s-line" x="8" y="84" width="214" height="26"/>
+              <rect class="s-shop" x="14" y="124" width="128" height="62"/>
+              <rect class="s-door" x="158" y="124" width="52" height="86"/>
+              <rect class="s-shop" x="166" y="134" width="36" height="40"/>
+            </g>
+          </defs>
+
+          <!-- west of the shop -->
+          <use href="#b-flat" x="-90" y="140" style="--wall:var(--mint);--fascia:var(--ink)"/>
+          <use href="#b-bay" x="120" y="60" style="--wall:var(--sky);--fascia:var(--primer);--door:var(--primer);--up:var(--up-lit)"/>
+          <text class="sign sign-light" x="245" y="344">Hardware</text>
+          <use href="#b-flat" x="370" y="140" style="--wall:var(--pink);--door:var(--primer)"/>
+          <text class="sign" x="475" y="317">Barber</text>
+          <use href="#b-low" x="580" y="230" style="--wall:var(--mint);--fascia:var(--primer);--door:var(--primer)"/>
+          <text class="sign sign-light" x="695" y="285">Bakery</text>
+          <use href="#b-bay" x="810" y="60" style="--wall:var(--butter);--fascia:var(--sky);--up:var(--up-lit)"/>
+          <text class="sign" x="935" y="344">Tailor</text>
+
+          <!-- this shop -->
+          <g transform="translate(1060 140)">
+            <rect class="s-wall" x="0" y="14" width="280" height="286"/>
+            <rect class="s-trim" x="-5" y="0" width="290" height="16"/>
+            <rect class="s-up" x="30" y="44" width="50" height="76" style="--up:var(--up-lit)"/>
+            <rect class="s-up" x="115" y="44" width="50" height="76"/>
+            <rect class="s-up" x="200" y="44" width="50" height="76" style="--up:var(--up-lit)"/>
+            <path class="s-line" d="M30 82h50M115 82h50M200 82h50"/>
+            <rect class="s-own" x="0" y="146" width="280" height="56"/>
+            <text class="sign-own" x="140" y="187">Websites</text>
+            <rect class="s-trim" x="0" y="202" width="280" height="98"/>
+            <rect class="s-shop" x="16" y="216" width="168" height="64"/>
+            <rect class="s-trim" x="40" y="229" width="120" height="38"/>
+            <text class="sign-card" x="100" y="254">Fixed price</text>
+            <rect class="s-own" x="202" y="216" width="60" height="84"/>
+            <rect class="s-shop" x="212" y="226" width="40" height="42"/>
+          </g>
+
+          <!-- east of the shop -->
+          <use href="#b-bay" x="1340" y="60" style="--wall:var(--pink);--door:var(--paint);--up:var(--up-lit)"/>
+          <text class="sign" x="1465" y="344">Dental</text>
+          <use href="#b-garage" x="1590" y="210" style="--wall:var(--concrete);--fascia:var(--ink)"/>
+          <text class="sign sign-light" x="1735" y="292">Auto Repair</text>
+          <use href="#b-bay" x="1880" y="60" style="--wall:var(--sky);--fascia:var(--butter)"/>
+          <use href="#b-flat" x="2130" y="140" style="--wall:var(--butter);--fascia:var(--ink)"/>
+          <text class="sign sign-light" x="2235" y="317">Plumbing</text>
+          <use href="#b-bay" x="2340" y="60" style="--wall:var(--pink);--fascia:var(--mint);--up:var(--up-lit)"/>
+        </svg>
+      </div>
+      <div class="sidewalk" aria-hidden="true"></div>
+      <figcaption class="wrap">This street is drawn in code, not photographed. <span id="sf-now"></span></figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="prices" aria-labelledby="prices-h">
+    <div class="wrap">
+      <h2 id="prices-h">Three fixed prices</h2>
+      <p class="intro">You get the price before I start, and it does not change. Delivery is counted in working days from when you send me your details.</p>
+      <p class="intro"><strong>Launch offer:</strong> my first ten customers get the one-page site for $49 instead of $350, and pay only after they have seen the finished page and approved it.</p>
+
+      <ul class="board" role="list">
+        <li class="pkg">
+          <h3>One page</h3>
+          <p class="price">$350</p>
+          <p class="when">Live in 3 working days</p>
+          <p class="covers">A single-page site with your services, prices, hours and contact details.</p>
+          <a class="ask" href="mailto:simul.evolution@gmail.com?subject=One-page%20website%20%28%24350%29">Email about a one-page site</a>
+        </li>
+        <li class="pkg">
+          <h3>Standard</h3>
+          <p class="price">$750</p>
+          <p class="when">Live in 5 working days</p>
+          <p class="covers">Up to five pages, a quote or booking form, and the search basics.</p>
+          <a class="ask" href="mailto:simul.evolution@gmail.com?subject=Standard%20website%20%28%24750%29">Email about a Standard site</a>
+        </li>
+        <li class="pkg">
+          <h3>Rebuild</h3>
+          <p class="price">$950</p>
+          <p class="when">Live in 7 working days</p>
+          <p class="covers">Everything in Standard, plus moving the content over from your existing site and redirecting the old addresses, so old links still work.</p>
+          <a class="ask" href="mailto:simul.evolution@gmail.com?subject=Website%20rebuild%20%28%24950%29">Email about a rebuild</a>
+        </li>
+      </ul>
+
+      <h3 class="gets-head">What you get</h3>
+      <ul class="gets" role="list">
+        <li>A site designed for your business, not a template with your logo dropped in</li>
+        <li>Pages that load fast and work properly on a phone, where most of your customers will see them</li>
+        <li>Tap-to-call, directions, and hours that show whether you’re open right now</li>
+        <li>A quote or booking form if you need one</li>
+        <li>The basics search engines look for: page titles, descriptions, and your business details in the format Google reads</li>
+        <li>Hosting set up for you, with no monthly platform fee</li>
+        <li>Two rounds of changes included</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec on-paper" id="how" aria-labelledby="how-h">
+    <div class="wrap rail">
+      <h2 id="how-h">How it works</h2>
+      <ol class="steps" role="list">
+        <li>
+          <div>
+            <h3>You send me your details</h3>
+            <p>Your current site if you have one, your services and prices, and any photos.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>I send a working draft</h3>
+            <p>Within two days, as a link you can open on your phone.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>You tell me what to change</h3>
+            <p>Two rounds of changes are included. If you don’t like the draft at all, you pay nothing.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>It goes live on your domain</h3>
+            <p>I put it live and send you a short guide to updating it.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="samples" aria-labelledby="samples-h">
+    <div class="wrap">
+      <h2 id="samples-h">Sample work</h2>
+      <p class="intro">This is a new shop, so there are no client sites to show you yet. These three are concept sites for businesses that don’t exist, built to show how I work.</p>
+
+      <ul class="samples" role="list">
+        <li class="sample">
+          <div class="plot" aria-hidden="true">
+            <svg class="shop-svg" viewBox="-8 -76 306 308" preserveAspectRatio="xMinYMax meet" focusable="false">
+              <use href="#b-garage" style="--wall:var(--concrete);--fascia:var(--ink)"/>
+              <text class="sign sign-light" x="145" y="82">Auto Repair</text>
+            </svg>
+          </div>
+          <div class="sample-text">
+            <h3><a href="portfolio/lowtide-auto/index.html">Lowtide Auto Repair</a></h3>
+            <p class="kind">Concept site for a fictional auto repair shop</p>
+            <p>The first screen is the shop’s repair order: pick what the car is doing and see the usual cost and time before you call. Below it are a full price list, an open-or-closed status and a tap-to-call bar on phones.</p>
+          </div>
+        </li>
+        <li class="sample">
+          <div class="plot" aria-hidden="true">
+            <svg class="shop-svg" viewBox="-8 -6 226 308" preserveAspectRatio="xMinYMax meet" focusable="false">
+              <use href="#b-flat" style="--wall:var(--butter);--fascia:var(--paint);--door:var(--paint)"/>
+              <text class="sign sign-light" x="105" y="177">Tile Setting</text>
+            </svg>
+          </div>
+          <div class="sample-text">
+            <h3><a href="portfolio/contractor/index.html">Drylay Tile Setting</a></h3>
+            <p class="kind">Concept site for a fictional tile setter</p>
+            <p>You enter your room’s size and see a scale drawing of where every tile and cut would land. Below it are the jobs the crew takes and turns down, a price list and a quote request.</p>
+          </div>
+        </li>
+        <li class="sample">
+          <div class="plot" aria-hidden="true">
+            <svg class="shop-svg" viewBox="-8 -96 246 308" preserveAspectRatio="xMinYMax meet" focusable="false">
+              <use href="#b-low" style="--wall:var(--sky);--fascia:var(--paper);--door:var(--ink);--stripe:var(--ink)"/>
+              <text class="sign" x="115" y="55">Massage</text>
+            </svg>
+          </div>
+          <div class="sample-text">
+            <h3><a href="portfolio/studio/index.html">Ninth Rib</a></h3>
+            <p class="kind">Concept site for a fictional massage studio</p>
+            <p>The first screen answers three questions: is it right for me, when can I get in, and what does it cost. Further down you choose a session, a day and a time, and see the full price before you confirm.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec on-paint" id="built" aria-labelledby="built-h">
+    <div class="wrap rail">
+      <h2 id="built-h">Built with AI tools, checked by hand</h2>
+      <div>
+        <p class="say">I use AI tools to build faster. That is how the price stays fixed and the turnaround stays short.</p>
+        <p>Before you see a draft, I check every page myself, on a desktop and on a phone. The finished site is hand-coded HTML, CSS and JavaScript, with no page builder underneath.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="answers" aria-labelledby="answers-h">
+    <div class="wrap rail">
+      <h2 id="answers-h">Straight answers</h2>
+      <dl class="answers">
+        <div>
+          <dt>Who owns the site?</dt>
+          <dd>You do. The pages, the words and the pictures are yours, and you can move them to another host whenever you like.</dd>
+        </div>
+        <div>
+          <dt>What about my domain?</dt>
+          <dd>You keep it. It stays in your name. All I do is point it at the new site.</dd>
+        </div>
+        <div>
+          <dt>What if I don’t like the draft?</dt>
+          <dd>You pay nothing. Tell me “no thanks” and I won’t write again.</dd>
+        </div>
+        <div>
+          <dt>Can you keep my WordPress or Shopify?</dt>
+          <dd>Say so first. I hand-code sites, so if you need to stay on WordPress, Shopify, Wix or Squarespace, tell me before we start and you’ll get an honest answer about whether I’m the right fit.</dd>
+        </div>
+        <div>
+          <dt>Is there a monthly fee?</dt>
+          <dd>There is no monthly platform fee. Hosting is set up for you as part of the job.</dd>
+        </div>
+        <div>
+          <dt>Can I change things myself later?</dt>
+          <dd>Yes. When the site goes live you get a short guide to updating it.</dd>
+        </div>
+        <div>
+          <dt>Will it bring me more customers?</dt>
+          <dd>I can’t promise that, and I won’t promise a place in the search results either. What you do get is a fast site that works on a phone, with the page titles, descriptions and business details search engines look for.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec on-paper start" id="start" aria-labelledby="start-h">
+    <div class="wrap rail">
+      <h2 id="start-h">To start, send one email</h2>
+      <div>
+        <p>If I’ve already written to you, reply to that email with the word yes. Otherwise write to:</p>
+        <p class="address"><a id="address" href="mailto:simul.evolution@gmail.com?subject=Website%20for%20my%20business&amp;body=Business%20name%3A%0D%0ACurrent%20website%2C%20if%20any%3A%0D%0AWhat%20I%20need%3A%0D%0A">simul.evolution@gmail.com</a></p>
+        <div class="actions">
+          <a class="btn" href="mailto:simul.evolution@gmail.com?subject=Website%20for%20my%20business&amp;body=Business%20name%3A%0D%0ACurrent%20website%2C%20if%20any%3A%0D%0AWhat%20I%20need%3A%0D%0A">Email me to start</a>
+          <button class="btn btn-plain" type="button" id="copy" hidden>Copy the address</button>
+        </div>
+        <p class="copied" id="copied" role="status"></p>
+
+        <h3 class="send-head">It helps if the email includes</h3>
+        <ul class="send" role="list">
+          <li>The address of your current website, if you have one</li>
+          <li>What you offer and what you charge</li>
+          <li>Any photos you’d like used</li>
+        </ul>
+        <p>Don’t have those ready? Send the email anyway and I’ll ask for what’s missing.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <p class="name">Simul Evolution LLC</p>
+      <p>4539 N 22nd St Ste N, Phoenix, AZ 85016</p>
+      <p><a href="mailto:simul.evolution@gmail.com">simul.evolution@gmail.com</a></p>
+      <p class="note">Lowtide Auto Repair, Drylay Tile Setting and Ninth Rib are fictional businesses, made to show the approach.</p>
+    </div>
+    <div class="stamp" aria-hidden="true">
+      <span>Simul Evolution LLC</span>
+      <span>San Francisco</span>
+      <span>2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // The street keeps San Francisco time: after dark the shop lights come on.
+  var now = document.getElementById("sf-now");
+  function tick() {
+    try {
+      var d = new Date();
+      var hour = parseInt(new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Los_Angeles", hour: "numeric", hour12: false
+      }).format(d), 10) % 24; // some browsers write midnight as 24
+      if (isNaN(hour)) { return; }
+      var clock = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit"
+      }).format(d).replace(/\s?AM$/, " am").replace(/\s?PM$/, " pm");
+      var dark = hour >= 18 || hour < 7;
+      document.documentElement.setAttribute("data-lights", dark ? "on" : "off");
+      now.textContent = "It’s " + clock + " in San Francisco, so the shop lights are " + (dark ? "on." : "off.");
+    } catch (e) { /* leave the daytime drawing and the plain caption */ }
+  }
+  if (now && window.Intl) { tick(); setInterval(tick, 60000); }
+
+  // Copy the address, for phones where an email link opens the wrong app.
+  var btn = document.getElementById("copy");
+  var address = document.getElementById("address");
+  var said = document.getElementById("copied");
+  if (btn && address && said && navigator.clipboard && navigator.clipboard.writeText) {
+    btn.hidden = false;
+    // Empty the status line first so a second press is announced again.
+    var say = function (words) {
+      said.textContent = "";
+      setTimeout(function () { said.textContent = words; }, 60);
+    };
+    btn.addEventListener("click", function () {
+      navigator.clipboard.writeText(address.textContent.trim()).then(function () {
+        say("Address copied.");
+      }, function () {
+        say("Couldn’t copy. Press and hold the address above to copy it.");
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

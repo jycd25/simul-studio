@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ninth Rib | Massage studio in Noe Valley, San Francisco</title>
+<meta name="description" content="Slow, firm massage for stiff necks, tight backs and tired legs. 30, 60 and 90 minute sessions from $70, Tuesday to Saturday, on 24th Street in Noe Valley.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2E1F29">
+<script>document.documentElement.className += " js";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+  /*
+    Palette: the colours under the skin rather than the colour of it.
+    room   a dim treatment room      linen  the sheet on the table
+    hem    the sheet's folded edge   vein   the one cool colour, used on dark
+    berry  the one warm colour, used on light
+  */
+  :root {
+    --room: #2E1F29;
+    --room-deep: #251820;
+    --seam: #4D3947;
+    --linen: #EFE6DF;
+    --hem: #E3D6CE;
+    --thread: #CDBBB5;
+    --vein: #B7BCEB;
+    --berry: #8A2D48;
+    --rib: #8C7482;
+    --quiet: #D3C3C8;
+    --soft: #5E4855;
+    --control: #7A6470;
+    --display: "Young Serif", "Iowan Old Style", Georgia, serif;
+    --body: "Alegreya Sans", "Gill Sans", "Trebuchet MS", sans-serif;
+    --edge: clamp(1.125rem, 5vw, 4rem);
+    --max: 72rem;
+    /* defaults for anything outside a .room or .sheet (skip link, footer) */
+    --second: var(--quiet); --accent: var(--vein); --rule: var(--seam); --link: var(--linen);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+  body {
+    margin: 0;
+    background: var(--room);
+    color: var(--linen);
+    font: 400 1.1875rem/1.55 var(--body);
+    font-variant-numeric: lining-nums;
+  }
+  [hidden] { display: none !important; }
+
+  /* Two surfaces. Everything inside reads its colours from these. */
+  .room {
+    background: var(--room); color: var(--linen);
+    --second: var(--quiet); --accent: var(--vein); --rule: var(--seam); --link: var(--linen);
+    --btn-bg: var(--vein); --btn-fg: var(--room); --btn-over: var(--linen);
+  }
+  .sheet {
+    background: var(--linen); color: var(--room);
+    --second: var(--soft); --accent: var(--berry); --rule: var(--thread); --link: var(--berry);
+    --btn-bg: var(--room); --btn-fg: var(--linen); --btn-over: var(--berry);
+  }
+
+  h1, h2, h3, legend { font-family: var(--display); font-weight: 400; font-synthesis: none; margin: 0; }
+  h1 { font-size: clamp(2.375rem, 1.2rem + 5.2vw, 4.5rem); line-height: 1.06; letter-spacing: -0.012em; text-wrap: balance; max-width: 15em; }
+  h2 { font-size: clamp(1.75rem, 1.15rem + 2.6vw, 2.75rem); line-height: 1.12; letter-spacing: -0.006em; text-wrap: balance; }
+  h3, legend { font-size: 1.3125rem; line-height: 1.25; }
+  p { margin: 0; max-width: 32em; text-wrap: pretty; }
+  a { color: var(--link); text-decoration-color: var(--accent); text-decoration-thickness: 0.09em; text-underline-offset: 0.18em; }
+  a:hover { text-decoration-thickness: 0.16em; }
+  a[href^="tel:"] { white-space: nowrap; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .skip { position: absolute; left: -999rem; top: 0; z-index: 30; background: var(--linen); color: var(--room); padding: 0.6rem 1rem; }
+  .skip:focus { left: 0.5rem; top: 0.5rem; }
+
+  .wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--edge); }
+  .band { padding-block: clamp(3rem, 8vw, 6rem); }
+  .lead-in { margin-top: 1rem; color: var(--second); }
+
+  .btn {
+    display: inline-block; cursor: pointer; text-align: center; text-decoration: none;
+    font: 500 1.125rem/1.2 var(--body);
+    padding: 0.8rem 1.6rem; border: 0; border-radius: 999px;
+    background: var(--btn-bg); color: var(--btn-fg);
+  }
+  .btn:hover { background: var(--btn-over); color: var(--btn-fg); }
+
+  /* top bar */
+  .top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--seam); }
+  /* every link in the bar is padded out to a 44px target */
+  .top-in { display: flex; align-items: center; gap: 1rem 1.75rem; padding-block: 0.4rem; }
+  .wordmark { display: inline-block; padding-block: 0.65rem; font: 400 1.5rem/1 var(--display); text-decoration: none; white-space: nowrap; }
+  .wordmark small { display: none; font: 400 1.0625rem/1 var(--body); color: var(--quiet); margin-left: 0.35rem; }
+  .top nav { display: none; margin-left: auto; }
+  .top nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+  .top nav a { display: inline-block; padding-block: 0.6rem; text-decoration: none; font-size: 1.0625rem; white-space: nowrap; }
+  .top nav a:hover { text-decoration: underline; }
+  .top-phone { display: none; padding-block: 0.5rem; white-space: nowrap; text-decoration: none; }
+  .top .btn { margin-left: auto; padding: 0.75rem 1.1rem; font-size: 1.0625rem; white-space: nowrap; }
+
+  /* hero */
+  .hero { overflow: hidden; }
+  .hero-in { display: grid; gap: 2.5rem; padding-block: clamp(2.25rem, 6vw, 4.5rem) clamp(2.5rem, 7vw, 5rem); }
+  .hero-lede { margin-top: 1.4rem; font-size: 1.3125rem; line-height: 1.5; color: var(--quiet); max-width: 29em; }
+  .answers { margin: 2.25rem 0 0; max-width: 40rem; border-bottom: 1px solid var(--seam); }
+  .answers div { border-top: 1px solid var(--seam); padding: 0.85rem 0; }
+  .answers dt { color: var(--quiet); }
+  .answers dd { margin: 0.15rem 0 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.55rem 0 0.1rem; }
+  .chip {
+    cursor: pointer; font: 500 1.0625rem/1.2 var(--body); font-variant-numeric: lining-nums tabular-nums;
+    padding: 0.7rem 0.95rem; border-radius: 999px;
+    border: 1.5px solid var(--vein); background: transparent; color: var(--linen);
+  }
+  .chip:hover { background: var(--vein); color: var(--room); }
+  .hero-go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.5rem; margin-top: 2rem; }
+  /* links that stand on a line of their own get a 44px target */
+  .more, .hero-go a:not(.btn), .s-go a, .place a { display: inline-block; padding-block: 0.5rem; }
+
+  .cage { display: block; width: min(72%, 17rem); height: auto; margin: 0 -0.5rem 0 auto; overflow: visible; }
+  .cage path { fill: none; stroke: var(--rib); stroke-width: 8; stroke-linecap: round; }
+  .cage .spine { stroke: var(--seam); stroke-width: 11; }
+  .cage .ninth { stroke: var(--vein); }
+
+  /* is it right for you */
+  .fit { display: grid; gap: 2.5rem; margin-top: 2.5rem; }
+  .fit h3 { padding-bottom: 0.7rem; border-bottom: 1px solid var(--room); }
+  .marks { list-style: none; margin: 0; padding: 0; }
+  .marks li { position: relative; padding: 0.7rem 0 0.7rem 2rem; border-bottom: 1px solid var(--thread); }
+  .marks li::before { content: ""; position: absolute; left: 0; top: 1.4rem; }
+  .marks-yes li::before { width: 1.1rem; height: 0.34rem; border-radius: 1rem; background: var(--berry); }
+  .marks-no li::before { top: 1.2rem; left: 0.2rem; width: 0.7rem; height: 0.7rem; border-radius: 50%; border: 2px solid var(--soft); }
+  .fit-note { margin-top: 2.25rem; }
+  .fit-note + .fit-note { margin-top: 0.8rem; }
+
+  /* sessions and prices */
+  .sessions-band { padding-top: 0; }
+  .sessions-band .wrap > h2 { padding-top: clamp(2.5rem, 6vw, 4rem); border-top: 1px solid var(--room); }
+  .sessions { list-style: none; margin: 2rem 0 0; padding: 0; border-bottom: 1px solid var(--thread); }
+  .session {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; row-gap: 0.4rem;
+    grid-template-areas: "name price" "desc desc" "dur dur" "go go";
+    padding: 1.4rem 0; border-top: 1px solid var(--thread);
+  }
+  .s-name { grid-area: name; font-size: 1.5rem; align-self: baseline; }
+  .s-desc { grid-area: desc; color: var(--soft); }
+  .s-price { grid-area: price; font: 400 1.75rem/1.1 var(--display); align-self: baseline; }
+  .s-dur { grid-area: dur; margin-top: 0.5rem; max-width: 16rem; }
+  .s-go { grid-area: go; }
+  /* the line is drawn to scale: its full width is ninety minutes */
+  .bar { display: block; height: 6px; margin-top: 0.4rem; border-radius: 3px; background: var(--hem); }
+  .bar i { display: block; height: 100%; border-radius: 3px; background: var(--berry); }
+  .m30 i { width: 33.333%; } .m60 i { width: 66.667%; } .m90 i { width: 100%; }
+  .terms { list-style: none; margin: 1.75rem 0 0; padding: 0; max-width: 36em; }
+  .terms li + li { margin-top: 0.6rem; }
+
+  /* booking: a sheet laid out in the room */
+  .bed { margin-top: 2.25rem; border-radius: 6px; border-top: 0.8rem solid var(--hem); overflow: hidden; }
+  .nojs-note { padding: clamp(1.25rem, 4vw, 2.25rem); }
+  .nojs-note p + p { margin-top: 0.8rem; }
+  .js .nojs-note { display: none; }
+  .booker { display: none; }
+  .js .booker { display: grid; }
+  .steps { padding: clamp(1.125rem, 3.4vw, 2.5rem); min-width: 0; }
+  .steps fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .steps fieldset + fieldset { margin-top: 2.25rem; }
+  .steps legend { padding: 0; margin-bottom: 0.9rem; }
+  .grid-services, .grid-days, .grid-times { display: grid; gap: 0.5rem; }
+  .grid-days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grid-times { grid-template-columns: repeat(auto-fill, minmax(5.7rem, 1fr)); }
+
+  .pick { position: relative; display: block; }
+  .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .pick input:disabled { cursor: not-allowed; }
+  .face { display: block; height: 100%; border: 1.5px solid var(--control); border-radius: 0.7rem; padding: 0.75rem 0.9rem; }
+  .pick input:hover:not(:disabled):not(:checked) + .face { background: var(--hem); }
+  .pick input:checked + .face { background: var(--room); border-color: var(--room); color: var(--linen); }
+  .pick input:focus-visible + .face { outline: 3px solid var(--berry); outline-offset: 3px; }
+  .pick input:disabled + .face { border-style: dashed; border-color: var(--thread); color: var(--soft); }
+
+  .service .face { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.75rem; align-items: baseline; }
+  .o-name { font-weight: 500; }
+  .o-price { font: 400 1.25rem/1.2 var(--display); }
+  .o-meta { grid-column: 1 / -1; font-size: 1.0625rem; color: var(--soft); }
+  .pick input:checked + .face .o-meta { color: var(--quiet); }
+
+  .day .face { text-align: center; padding: 0.55rem 0 0.6rem; line-height: 1.2; }
+  .d-w, .d-m { display: block; font-size: 1.0625rem; }
+  .d-n { display: block; font: 400 1.625rem/1.15 var(--display); }
+  .time .face { text-align: center; border-radius: 999px; padding: 0.6rem 0.4rem; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+  .times-hint { color: var(--soft); margin-bottom: 0.8rem; }
+
+  .summary { background: var(--hem); padding: clamp(1.125rem, 3.4vw, 2.25rem); }
+  .sum { margin: 1rem 0 0; border-top: 1px solid var(--room); }
+  .sum div { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); column-gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--thread); }
+  .sum dt { color: var(--soft); }
+  .sum dd { margin: 0; font-weight: 500; }
+  .sum dd.empty { font-weight: 400; color: var(--soft); }
+  .sum-terms { margin-top: 1rem; font-size: 1.0625rem; line-height: 1.45; }
+  .sum-error { margin-top: 1rem; font-weight: 500; color: var(--berry); }
+  /* stays in the page when empty, so the alert is announced when text arrives */
+  .sum-error:empty { margin: 0; }
+  .summary .btn { margin-top: 1.1rem; width: 100%; }
+  .done-text { margin-top: 0.9rem; }
+  .done-text + .done-text { margin-top: 0.7rem; }
+
+  /* first visit */
+  .visit-in { display: grid; gap: 2rem; }
+  .visit { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--thread); }
+  .visit li { display: grid; gap: 0.3rem 2rem; padding: 1.15rem 0; border-top: 1px solid var(--thread); }
+  .visit li:first-child { border-top-color: var(--room); }
+  .visit h3 { color: var(--berry); }
+
+  /* getting here */
+  .here-in { display: grid; gap: 2.75rem; }
+  .place { font-style: normal; margin-top: 1.1rem; font-size: 1.3125rem; line-height: 1.4; }
+  .map { display: block; width: 100%; max-width: 30rem; height: auto; margin-top: 1.75rem; }
+  /* 17 units keeps the labels at 16px or more when the map is 324px wide */
+  .map text { font-family: var(--body); font-size: 17px; fill: var(--quiet); paint-order: stroke; stroke: var(--room); stroke-width: 5px; stroke-linejoin: round; }
+  .map .street { stroke: var(--rib); stroke-width: 6; stroke-linecap: round; }
+  .map .tram { stroke: var(--quiet); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 1 15; }
+  .map .stop { fill: var(--room); stroke: var(--quiet); stroke-width: 2.5; }
+  .map .us { fill: var(--vein); }
+  .map .us-label { fill: var(--linen); font-weight: 500; }
+  .map .way { fill: none; stroke: var(--quiet); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ways { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--seam); }
+  .ways li { padding: 0.95rem 0; border-top: 1px solid var(--seam); }
+  .ways strong { font-weight: 700; }
+  .hours-block { margin-top: 2.75rem; }
+  .hours { width: 100%; max-width: 26rem; border-collapse: collapse; margin-top: 1rem; font-variant-numeric: lining-nums tabular-nums; }
+  .hours th, .hours td { text-align: left; font-weight: 400; padding: 0.6rem 0; border-bottom: 1px solid var(--seam); }
+  .hours td { text-align: right; }
+  .hours-note { margin-top: 1rem; color: var(--quiet); }
+
+  footer { background: var(--room-deep); color: var(--quiet); padding-block: 2rem 2.75rem; font-size: 1.0625rem; }
+  footer p { max-width: 44em; }
+  footer p + p { margin-top: 0.5rem; }
+  footer a { color: var(--quiet); }
+
+  @media (min-width: 30em) and (max-width: 59.99em), (min-width: 72em) {
+    .wordmark small { display: inline; }
+  }
+  @media (min-width: 36em) {
+    .answers div { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); column-gap: 1.5rem; }
+    .answers dd { margin-top: 0; }
+    .grid-services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .visit li { grid-template-columns: 11rem minmax(0, 1fr); align-items: baseline; }
+  }
+  @media (min-width: 44em) {
+    .grid-days { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  }
+  @media (min-width: 48em) {
+    .fit { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem; }
+    .session {
+      grid-template-columns: minmax(0, 1fr) 10rem 11.5rem; column-gap: 2rem;
+      grid-template-areas: "name dur price" "desc dur go";
+    }
+    .s-dur { margin-top: 0.35rem; }
+    .s-price, .s-go { text-align: right; }
+    .s-go { white-space: nowrap; }
+  }
+  @media (min-width: 60em) {
+    .top nav { display: block; }
+    .top-phone { display: inline-block; }
+    .top .btn { margin-left: 0; }
+    .hero-in { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 3rem; align-items: center; }
+    .cage { width: min(100%, 26rem); margin: 0 0 0 auto; }
+    .js .booker { grid-template-columns: minmax(0, 1fr) 21rem; }
+    .visit-in { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 4rem; }
+    .here-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4.5rem; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+    /* one breath when the page opens, then stillness */
+    .cage g { transform-box: fill-box; transform-origin: 50% 45%; animation: breath 5s cubic-bezier(0.4, 0, 0.3, 1) 0.6s 1 both; }
+    @keyframes breath { 0%, 100% { transform: scale(1); } 42% { transform: scale(1.05, 1.016); } }
+    .face, .chip, .btn { transition: background-color 0.14s ease, color 0.14s ease; }
+  }
+  @media (forced-colors: active) {
+    .pick input:checked + .face { border-width: 5px; }
+    .bar i { background: CanvasText; }
+  }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top room">
+  <div class="wrap top-in">
+    <a class="wordmark" href="#top">Ninth Rib <small>massage studio</small></a>
+    <nav aria-label="On this page">
+      <ul>
+        <li><a href="#fit">Who it’s for</a></li>
+        <li><a href="#sessions">Prices</a></li>
+        <li><a href="#first-visit">First visit</a></li>
+        <li><a href="#getting-here">Getting here</a></li>
+      </ul>
+    </nav>
+    <a class="top-phone" href="tel:+14155550137">(415) 555-0137</a>
+    <a class="btn" href="#book">Book a session</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero room">
+    <div class="wrap hero-in">
+      <div>
+        <h1>Slow, firm massage for stiff necks, tight backs and tired legs.</h1>
+        <p class="hero-lede">Ninth Rib is a two-room massage studio on 24th Street in Noe Valley. There is no spa menu and no package to buy. You book a length of time, and we spend it where you need it.</p>
+
+        <dl class="answers">
+          <div>
+            <dt>Is it right for me?</dt>
+            <dd>Probably, if the trouble is muscle that feels stiff, tight or overworked. <a href="#fit">Check the list</a>.</dd>
+          </div>
+          <div>
+            <dt>When can I get in?</dt>
+            <dd id="when">Tuesday to Saturday, with evening sessions on weekdays. <a href="#hours">See the hours</a>.</dd>
+          </div>
+          <div>
+            <dt>What does it cost?</dt>
+            <dd>$70 for half an hour, $135 for an hour, $190 for ninety minutes. That is the whole price. We don’t take tips.</dd>
+          </div>
+        </dl>
+
+        <div class="hero-go">
+          <a class="btn" href="#book">Book a session</a>
+          <a href="tel:+14155550137">or call (415) 555-0137</a>
+        </div>
+      </div>
+
+      <svg class="cage" viewBox="40 12 440 630" role="img" aria-label="Line drawing of a ribcage seen from behind. The ninth pair of ribs is drawn in a lighter color.">
+        <g>
+          <path class="spine" d="M260 21v20M260 63v20M260 105v20M260 147v20M260 189v20M260 231v20M260 273v20M260 315v20M260 357v20M260 399v20M260 441v20M260 483v20M260 525v20M260 567v20M260 609v20"/>
+          <path d="M247 74C211.9 54 182 60 184 108M273 74C308.1 54 338 60 336 108"/>
+          <path d="M247 116C196.6 96 148 102 150 150M273 116C323.4 96 372 102 370 150"/>
+          <path d="M247 158C184 138 120 144 122 192M273 158C336 138 400 144 398 192"/>
+          <path d="M247 200C174.1 180 98 186 100 234M273 200C345.9 180 422 186 420 234"/>
+          <path d="M247 242C166.9 222 82 228 84 276M273 242C353.1 222 438 228 436 276"/>
+          <path d="M247 284C161.5 264 70 270 72 318M273 284C358.5 264 450 270 448 318"/>
+          <path d="M247 326C157.9 306 62 312 64 360M273 326C362.1 306 458 312 456 360"/>
+          <path d="M247 368C156.1 348 58 354 60 402M273 368C363.9 348 462 354 460 402"/>
+          <path class="ninth" d="M247 410C157.9 390 62 396 64 444M273 410C362.1 390 458 396 456 444"/>
+          <path d="M247 452C164.2 432 76 438 78 486M273 452C355.8 432 444 438 442 486"/>
+          <path d="M247 494C189.4 474 132 484 134 516M273 494C330.6 474 388 484 386 516"/>
+          <path d="M247 536C209.2 516 176 526 178 558M273 536C310.8 516 344 526 342 558"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="band sheet" id="fit" aria-labelledby="fit-h">
+    <div class="wrap">
+      <h2 id="fit-h">Is this the right place for you?</h2>
+      <p class="lead-in">We work on muscle: the stiffness and soreness that come from sitting, lifting, training or sleeping badly. We don’t diagnose anything, and we will tell you if we think you should see someone else.</p>
+
+      <div class="fit">
+        <div>
+          <h3 id="yes-h">It probably is, if</h3>
+          <ul class="marks marks-yes" role="list" aria-labelledby="yes-h">
+            <li>Your neck and shoulders have stiffened up from desk work, driving or looking down at a phone.</li>
+            <li>Your lower back or hips feel tight after lifting, gardening or carrying a child around.</li>
+            <li>Your legs are heavy from running, cycling or hiking, or you have an event coming up.</li>
+            <li>You like slow, firm pressure. If you want it lighter, say so and you will get it lighter.</li>
+            <li>You want an hour lying still with your phone in another room.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 id="no-h">See a doctor or physical therapist first, if</h3>
+          <ul class="marks marks-no" role="list" aria-labelledby="no-h">
+            <li>The pain is new and sharp, or it started with a fall, a crash or a sports injury in the last few days.</li>
+            <li>You have numbness, tingling, or pain that travels down an arm or a leg.</li>
+            <li>You have a fever, a rash or skin infection, or anything catching.</li>
+            <li>You have had surgery recently, or you are being treated for a condition and have not asked your doctor about massage.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="fit-note">This is not a spa. There are no facials, scrubs, hot stones or side-by-side tables. Anyone under 18 needs to come with a parent or guardian.</p>
+      <p class="fit-note">Not sure? Call <a href="tel:+14155550137">(415) 555-0137</a> and describe what is going on. If we are the wrong place, we will say so.</p>
+    </div>
+  </section>
+
+  <section class="band sheet sessions-band" id="sessions" aria-labelledby="sessions-h">
+    <div class="wrap">
+      <h2 id="sessions-h">Sessions and prices</h2>
+      <p class="lead-in">You pay for time, not for a technique. The price here is the whole price: we don’t take tips, and firmer pressure costs nothing extra.</p>
+
+      <ul class="sessions" role="list">
+        <li class="session">
+          <h3 class="s-name">Half hour, one area</h3>
+          <p class="s-desc">Neck and shoulders, or lower back, or calves and feet. You choose one. You can stay dressed for this one if you prefer.</p>
+          <p class="s-dur">30 minutes <span class="bar m30" aria-hidden="true"><i></i></span></p>
+          <p class="s-price">$70</p>
+          <p class="s-go"><a href="#book" data-pick="half">Book a half hour</a></p>
+        </li>
+        <li class="session">
+          <h3 class="s-name">One hour</h3>
+          <p class="s-desc">A good place to start if you are not sure how long you need. Enough time for the back, neck and shoulders in detail, or for the whole body at a steadier pace.</p>
+          <p class="s-dur">60 minutes <span class="bar m60" aria-hidden="true"><i></i></span></p>
+          <p class="s-price">$135</p>
+          <p class="s-go"><a href="#book" data-pick="hour">Book one hour</a></p>
+        </li>
+        <li class="session">
+          <h3 class="s-name">Ninety minutes</h3>
+          <p class="s-desc">The whole body, with time to stay on the places that need longer. Worth it if two areas are bothering you, or if it has been a long while.</p>
+          <p class="s-dur">90 minutes <span class="bar m90" aria-hidden="true"><i></i></span></p>
+          <p class="s-price">$190</p>
+          <p class="s-go"><a href="#book" data-pick="ninety">Book ninety minutes</a></p>
+        </li>
+        <li class="session">
+          <h3 class="s-name">Runner’s hour</h3>
+          <p class="s-desc">For runners, cyclists and hikers. Calves, hamstrings, quads, hips and feet, with some assisted stretching. Wear or bring shorts.</p>
+          <p class="s-dur">60 minutes <span class="bar m60" aria-hidden="true"><i></i></span></p>
+          <p class="s-price">$135</p>
+          <p class="s-go"><a href="#book" data-pick="runner">Book a runner’s hour</a></p>
+        </li>
+      </ul>
+
+      <ul class="terms" role="list">
+        <li>You pay at the studio after your session, by card or cash. We don’t bill insurance, but we can give you an itemized receipt.</li>
+        <li id="cancel">You can cancel or move a session free of charge up to 24 hours before it starts; after that, or if you don’t come, we charge the full price.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band room" id="book" aria-labelledby="book-h">
+    <div class="wrap">
+      <h2 id="book-h">Book a session</h2>
+      <p class="lead-in">Choose a session, a day and a time. You see the full price before you confirm.</p>
+
+      <div class="bed sheet">
+        <div class="nojs-note">
+          <p>Online booking needs JavaScript, which is switched off or blocked in your browser.</p>
+          <p>Call or text <a href="tel:+14155550137">(415) 555-0137</a>, Tuesday to Saturday, and we will find you a time. The <a href="#sessions">sessions and prices</a> and the <a href="#hours">opening hours</a> are on this page.</p>
+        </div>
+
+        <form class="booker" id="booker" autocomplete="off" novalidate>
+          <div class="steps">
+            <fieldset id="step-service">
+              <legend>1. Choose a session</legend>
+              <div class="grid-services">
+                <label class="pick service">
+                  <input type="radio" name="service" value="half" data-name="Half hour, one area" data-min="30" data-price="70">
+                  <span class="face"><span class="o-name">Half hour, one area</span> <span class="o-price">$70</span> <span class="o-meta">30 minutes</span></span>
+                </label>
+                <label class="pick service">
+                  <input type="radio" name="service" value="hour" data-name="One hour" data-min="60" data-price="135">
+                  <span class="face"><span class="o-name">One hour</span> <span class="o-price">$135</span> <span class="o-meta">60 minutes</span></span>
+                </label>
+                <label class="pick service">
+                  <input type="radio" name="service" value="ninety" data-name="Ninety minutes" data-min="90" data-price="190">
+                  <span class="face"><span class="o-name">Ninety minutes</span> <span class="o-price">$190</span> <span class="o-meta">90 minutes</span></span>
+                </label>
+                <label class="pick service">
+                  <input type="radio" name="service" value="runner" data-name="Runner’s hour" data-min="60" data-price="135">
+                  <span class="face"><span class="o-name">Runner’s hour</span> <span class="o-price">$135</span> <span class="o-meta">60 minutes, legs and hips</span></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset id="step-day">
+              <legend>2. Choose a day</legend>
+              <div class="grid-days" id="days"></div>
+            </fieldset>
+
+            <fieldset id="step-time">
+              <legend>3. Choose a time</legend>
+              <p class="times-hint" id="times-hint" role="status">Choose a session and a day to see the open times.</p>
+              <div class="grid-times" id="times"></div>
+            </fieldset>
+          </div>
+
+          <div class="summary">
+            <div id="pending">
+              <h3 id="sum-h" tabindex="-1">Your session</h3>
+              <dl class="sum">
+                <div><dt>Session</dt><dd id="sum-session" class="empty">Not chosen yet</dd></div>
+                <div><dt>Day</dt><dd id="sum-day" class="empty">Not chosen yet</dd></div>
+                <div><dt>Time</dt><dd id="sum-time" class="empty">Not chosen yet</dd></div>
+                <div><dt>Price</dt><dd id="sum-price" class="empty">Not chosen yet</dd></div>
+              </dl>
+              <p class="sum-terms">Pay at the studio after your session. You can cancel or move it free of charge up to 24 hours before it starts; after that, or if you don’t come, we charge the full price.</p>
+              <p class="vh" id="sum-live" role="status"></p>
+              <p class="sum-error" id="sum-error" role="alert"></p>
+              <button class="btn" type="button" id="confirm">Book this session</button>
+            </div>
+            <div id="done" hidden>
+              <h3 id="done-h" tabindex="-1">This is a sample site. Nothing was booked.</h3>
+              <p class="done-text" id="done-what"></p>
+              <p class="done-text">Ninth Rib is a fictional studio, so no appointment exists and nobody has been sent your choices. On a real site you would now get a text or email with a link to move or cancel.</p>
+              <button class="btn" type="button" id="again">Start again</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sheet" id="first-visit" aria-labelledby="visit-h">
+    <div class="wrap visit-in">
+      <div>
+        <h2 id="visit-h">Your first visit</h2>
+        <p class="lead-in">Come ten minutes early the first time. After that, arrive on the hour and you go straight in.</p>
+      </div>
+      <ol class="visit" role="list">
+        <li>
+          <h3>Ten minutes before</h3>
+          <p>You fill in a short form: what is bothering you, anything we should avoid, any medication or recent injury we should know about, and how much pressure you like.</p>
+        </li>
+        <li>
+          <h3>The first five minutes</h3>
+          <p>We talk it through. Where it is tight, what you do all day, what you want left alone. If it sounds like something a doctor should look at first, we say so and you don’t pay.</p>
+        </li>
+        <li>
+          <h3>On the table</h3>
+          <p>You undress as far as you are comfortable and lie under a sheet. Only the area being worked on is uncovered. Ask for more or less pressure whenever you like, or ask to stop.</p>
+        </li>
+        <li>
+          <h3>Afterwards</h3>
+          <p>Take your time getting up. We tell you what we noticed and, if it is useful, show you one stretch to do at home. Then you pay. Nobody will try to sell you a package.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band room" id="getting-here" aria-labelledby="here-h">
+    <div class="wrap here-in">
+      <div>
+        <h2 id="here-h">Getting here</h2>
+        <address class="place">
+          24th Street at Sanchez Street<br>
+          Noe Valley, San Francisco, CA 94114<br>
+          <a href="tel:+14155550137">(415) 555-0137</a>
+        </address>
+
+        <svg class="map" viewBox="0 0 340 236" role="img" aria-label="Street map. Ninth Rib is at the corner of 24th Street and Sanchez Street. The J Church stop is one block east at Church Street. The 24 bus stops two blocks west at Castro Street. 24th St Mission BART is further east along 24th Street.">
+          <path class="street" d="M44 46v170M128 46v170M212 46v170"/>
+          <path class="tram" d="M296 46v170"/>
+          <path class="street" d="M6 130h328"/>
+          <circle class="stop" cx="44" cy="130" r="7"/>
+          <circle class="stop" cx="296" cy="130" r="7"/>
+          <circle class="us" cx="212" cy="130" r="10"/>
+          <text x="44" y="30" text-anchor="middle">Castro</text>
+          <text x="128" y="30" text-anchor="middle">Noe</text>
+          <text x="212" y="30" text-anchor="middle">Sanchez</text>
+          <text x="296" y="30" text-anchor="middle">Church</text>
+          <text x="58" y="112">24th St</text>
+          <text x="58" y="158">24 bus</text>
+          <text class="us-label" x="200" y="158" text-anchor="end">Ninth Rib</text>
+          <text x="282" y="112" text-anchor="end">J stop</text>
+          <text x="282" y="190" text-anchor="end">to BART</text>
+          <path class="way" d="M226 204h52M270 197l8 7-8 7"/>
+        </svg>
+      </div>
+
+      <div>
+        <ul class="ways" role="list">
+          <li><strong>J Church.</strong> Get off at Church and 24th Street and walk one block west along 24th.</li>
+          <li><strong>48 Quintara/24th Street bus.</strong> It runs along 24th Street and stops within a block of the door.</li>
+          <li><strong>BART.</strong> Get off at 24th St Mission. Take the 48 bus west from the station, or walk west along 24th Street for about twenty minutes. There is a hill on the way.</li>
+          <li><strong>24 Divisadero bus.</strong> Get off at Castro and 24th Street and walk two blocks east.</li>
+          <li><strong>Driving.</strong> There are parking meters on 24th Street and two-hour spaces on the side streets. Allow extra time on Saturday mornings.</li>
+          <li><strong>Getting in.</strong> The studio is at street level with no steps, and the tables lower to chair height.</li>
+        </ul>
+
+        <div class="hours-block" id="hours">
+          <h2>Hours</h2>
+          <table class="hours">
+            <tbody>
+              <tr><th scope="row">Tuesday to Friday</th><td>10 am to 8 pm</td></tr>
+              <tr><th scope="row">Saturday</th><td>9 am to 5 pm</td></tr>
+              <tr><th scope="row">Sunday and Monday</th><td>Closed</td></tr>
+            </tbody>
+          </table>
+          <p class="hours-note">The last session of the day ends at closing time. If nobody picks up the phone we are with a client. Leave a message or send a text and we will reply the same day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Ninth Rib, 24th Street at Sanchez Street, San Francisco, CA 94114. <a href="tel:+14155550137">(415) 555-0137</a>. Open Tuesday to Saturday.</p>
+    <p>Sample site. Ninth Rib is a fictional business, created to show what a small practice's website can look like.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("booker");
+  if (!form) return;
+
+  var WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  // Opening hours in minutes after midnight, keyed by weekday (0 is Sunday).
+  var HOURS = { 2: [600, 1200], 3: [600, 1200], 4: [600, 1200], 5: [600, 1200], 6: [540, 1020] };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var daysBox = $("days"), timesBox = $("times"), hint = $("times-hint");
+  var pending = $("pending"), done = $("done"), error = $("sum-error"), live = $("sum-live");
+  var state = { service: null, day: null, time: null };
+  var days = [], dayByKey = {};
+
+  function clock(mins) {
+    var h = Math.floor(mins / 60), m = mins % 60;
+    return ((h + 11) % 12 + 1) + ":" + (m < 10 ? "0" : "") + m + (h < 12 ? " am" : " pm");
+  }
+  function longDate(day) { return WEEKDAYS[day.wd] + ", " + MONTHS[day.mo] + " " + day.n; }
+  function shortDate(day) { return WEEKDAYS[day.wd].slice(0, 3) + " " + MONTHS[day.mo].slice(0, 3) + " " + day.n; }
+
+  // Today's date at the studio, whatever time zone the visitor is in.
+  function studioToday() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", year: "numeric", month: "numeric", day: "numeric" }).formatToParts(new Date());
+      var get = function (type) { return parseInt(parts.filter(function (p) { return p.type === type; })[0].value, 10); };
+      return [get("year"), get("month"), get("day")];
+    } catch (e) {
+      var now = new Date();
+      return [now.getFullYear(), now.getMonth() + 1, now.getDate()];
+    }
+  }
+
+  // Sample availability. A small seeded generator fills each day with made-up
+  // bookings, so a day shows the same open times on every visit made that day,
+  // and nearer days are fuller than later ones.
+  function generator(seed) {
+    return function () {
+      seed = (seed + 0x6D2B79F5) | 0;
+      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function takenBlocks(seed, hours, daysAhead) {
+    var count = (hours[1] - hours[0]) / 30, taken = [], next = generator(seed), b = 0, k, len;
+    var busy = Math.max(0.3, 0.8 - daysAhead * 0.08);
+    for (k = 0; k < count; k++) taken.push(false);
+    while (b < count) {
+      if (next() < busy) {
+        len = [1, 2, 2, 3][Math.floor(next() * 4)];
+        for (k = 0; k < len && b + k < count; k++) taken[b + k] = true;
+        b += len;
+      } else {
+        b += 1 + Math.floor(next() * 2);
+      }
+    }
+    return taken;
+  }
+  // Start times, on the half hour, where the whole session fits before closing.
+  function openTimes(day, minutes) {
+    var out = [], need = minutes / 30, s, k, free;
+    if (!day.hours) return out;
+    for (s = 0; s + need <= day.taken.length; s++) {
+      free = true;
+      for (k = 0; k < need; k++) { if (day.taken[s + k]) { free = false; break; } }
+      if (free) out.push(day.hours[0] + s * 30);
+    }
+    return out;
+  }
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function radio(name, value) {
+    var input = document.createElement("input");
+    input.type = "radio"; input.name = name; input.value = value;
+    return input;
+  }
+
+  function buildDays() {
+    var today = studioToday(), i, date, day, label, input, face, seen;
+    for (i = 1; i <= 7; i++) {
+      date = new Date(Date.UTC(today[0], today[1] - 1, today[2] + i));
+      day = {
+        key: date.toISOString().slice(0, 10),
+        wd: date.getUTCDay(), n: date.getUTCDate(), mo: date.getUTCMonth(),
+        hours: HOURS[date.getUTCDay()] || null
+      };
+      day.taken = day.hours ? takenBlocks(date.getUTCFullYear() * 10000 + (day.mo + 1) * 100 + day.n, day.hours, i) : [];
+      days.push(day); dayByKey[day.key] = day;
+
+      label = el("label", "pick day");
+      input = radio("day", day.key);
+      if (!day.hours) input.disabled = true;
+      face = el("span", "face");
+      seen = el("span"); seen.setAttribute("aria-hidden", "true");
+      seen.appendChild(el("span", "d-w", WEEKDAYS[day.wd].slice(0, 3)));
+      seen.appendChild(el("span", "d-n", String(day.n)));
+      seen.appendChild(el("span", "d-m", day.hours ? MONTHS[day.mo].slice(0, 3) : "Closed"));
+      face.appendChild(seen);
+      face.appendChild(el("span", "vh", longDate(day) + (day.hours ? "" : ", closed")));
+      label.appendChild(input); label.appendChild(face);
+      daysBox.appendChild(label);
+    }
+  }
+
+  function renderTimes() {
+    var s = state.service, d = state.day, list, i, label, input, lost;
+    timesBox.textContent = "";
+    if (!s || !d) {
+      state.time = null;
+      hint.textContent = !s && !d ? "Choose a session and a day to see the open times."
+        : !s ? "Choose a session to see the open times on " + longDate(d) + "."
+        : "Choose a day to see the open times.";
+      return;
+    }
+    list = openTimes(d, s.min);
+    // A time picked earlier may not exist for the new session or day. Say so.
+    lost = state.time != null && list.indexOf(state.time) === -1;
+    if (lost) state.time = null;
+    if (!list.length) {
+      hint.textContent = "There is no " + s.min + "-minute opening left on " + longDate(d) + ". Try another day" + (s.min > 30 ? " or a shorter session." : ".");
+      return;
+    }
+    hint.textContent = list.length + (list.length === 1 ? " open time" : " open times") + " on " + longDate(d) + " for a " + s.min + "-minute session." +
+      (lost ? " The time you chose before is not one of them, so choose again." : "");
+    for (i = 0; i < list.length; i++) {
+      label = el("label", "pick time");
+      input = radio("time", String(list[i]));
+      if (list[i] === state.time) input.checked = true;
+      label.appendChild(input);
+      label.appendChild(el("span", "face", clock(list[i])));
+      timesBox.appendChild(label);
+    }
+  }
+
+  function fill(id, text) {
+    var node = $(id);
+    node.textContent = text || "Not chosen yet";
+    node.className = text ? "" : "empty";
+  }
+  function showSummary() {
+    var s = state.service, d = state.day, t = state.time;
+    done.hidden = true; pending.hidden = false; error.textContent = "";
+    fill("sum-session", s && s.name);
+    fill("sum-day", d && longDate(d));
+    fill("sum-time", s && d && t != null ? clock(t) + " to " + clock(t + s.min) : "");
+    fill("sum-price", s && "$" + s.price);
+    // Screen readers hear the finished summary once all three choices are made.
+    live.textContent = s && d && t != null
+      ? "Your session: " + s.name + ", " + longDate(d) + ", " + clock(t) + " to " + clock(t + s.min) + ", $" + s.price + ". Press Book this session to finish."
+      : "";
+  }
+
+  function readService(input) {
+    return { id: input.value, name: input.getAttribute("data-name"), min: +input.getAttribute("data-min"), price: +input.getAttribute("data-price") };
+  }
+  function check(name, value) {
+    var inputs = form.querySelectorAll('input[name="' + name + '"]'), i;
+    for (i = 0; i < inputs.length; i++) { if (inputs[i].value === String(value)) { inputs[i].checked = true; return inputs[i]; } }
+    return null;
+  }
+  // The ticked option in a group if there is one, otherwise the first that can be chosen.
+  function firstEnabled(name) {
+    return form.querySelector('input[name="' + name + '"]:checked') || form.querySelector('input[name="' + name + '"]:not(:disabled)');
+  }
+  function calmScroll(node, block) {
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    node.scrollIntoView({ behavior: still ? "auto" : "smooth", block: block });
+  }
+
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+  form.addEventListener("change", function (e) {
+    var input = e.target;
+    if (input.name === "service") state.service = readService(input);
+    else if (input.name === "day") state.day = dayByKey[input.value] || null;
+    else if (input.name === "time") state.time = +input.value;
+    else return;
+    if (input.name !== "time") renderTimes();
+    showSummary();
+  });
+
+  $("confirm").addEventListener("click", function () {
+    var s = state.service, d = state.day, t = state.time, missing = [], target;
+    if (!s) missing.push("a session");
+    if (!d) missing.push("a day");
+    if (t == null) missing.push("a time");
+    if (missing.length) {
+      error.textContent = "Still to choose: " + (missing.length > 1 ? missing.slice(0, -1).join(", ") + " and " + missing[missing.length - 1] : missing[0]) + ".";
+      target = !s ? firstEnabled("service") : !d ? firstEnabled("day") : firstEnabled("time") || firstEnabled("day");
+      if (target) target.focus();
+      return;
+    }
+    $("done-what").textContent = "You chose: " + s.name + " on " + longDate(d) +
+      ", from " + clock(t) + " to " + clock(t + s.min) + ", for $" + s.price + " paid at the studio.";
+    pending.hidden = true; done.hidden = false;
+    $("done-h").focus();
+  });
+
+  $("again").addEventListener("click", function () {
+    var first;
+    form.reset();
+    state.service = null; state.day = null; state.time = null;
+    renderTimes(); showSummary();
+    first = firstEnabled("service");
+    if (first) { first.focus(); calmScroll($("book"), "start"); }
+  });
+
+  buildDays();
+
+  // If the browser kept a session ticked from before a reload, start from it.
+  (function () {
+    var kept = form.querySelector('input[name="service"]:checked');
+    if (kept) state.service = readService(kept);
+    renderTimes(); showSummary();
+  })();
+
+  // "Book ..." links in the price list tick that session before jumping down.
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"), function (link) {
+    link.addEventListener("click", function () {
+      var input = check("service", link.getAttribute("data-pick"));
+      if (!input) return;
+      state.service = readService(input);
+      renderTimes(); showSummary();
+      window.setTimeout(function () { input.focus({ preventScroll: true }); }, 0);
+    });
+  });
+
+  // The hero answers "when can I get in?" with the next few one-hour openings.
+  (function () {
+    var next = [], when = $("when"), chips, tail, link;
+    days.forEach(function (day) {
+      openTimes(day, 60).slice(0, 2).forEach(function (t) { if (next.length < 3) next.push([day, t]); });
+    });
+    if (!next.length || !when) return;
+    when.textContent = "The next open times for a one-hour session:";
+    chips = el("span", "chips");
+    next.forEach(function (pair) {
+      var button = el("button", "chip", shortDate(pair[0]) + ", " + clock(pair[1]));
+      button.type = "button";
+      button.addEventListener("click", function () {
+        var hour = check("service", "hour");
+        state.service = readService(hour);
+        check("day", pair[0].key); state.day = pair[0];
+        state.time = pair[1];
+        renderTimes(); showSummary();
+        $("sum-h").focus({ preventScroll: true });
+        calmScroll(pending, "center");
+      });
+      chips.appendChild(button);
+    });
+    when.appendChild(chips);
+    tail = el("span");
+    link = el("a", "more", "See every open time");
+    link.href = "#book";
+    tail.appendChild(link);
+    tail.appendChild(document.createTextNode("."));
+    when.appendChild(tail);
+  })();
+})();
+</script>
+</body>
+</html>
